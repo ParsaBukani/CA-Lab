@@ -1,11 +1,149 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x0",
+      "boundary_crc": "0xE6BD707CF9975A43",
+      "device": "xc7z010clg400-1",
       "name": "design_1",
-      "synth_flow_mode": "Hierarchical",
-      "tool_version": "2018.3"
+      "synth_flow_mode": "None",
+      "tool_version": "2018.3",
+      "validated": "true"
     },
-    "design_tree": {}
+    "design_tree": {
+      "toggle_0": "",
+      "debouncer_0": "",
+      "debouncer_1": ""
+    },
+    "ports": {
+      "clk": {
+        "direction": "I"
+      },
+      "key1": {
+        "direction": "I",
+        "left": "0",
+        "right": "0"
+      },
+      "key2": {
+        "direction": "I",
+        "left": "0",
+        "right": "0"
+      },
+      "led1": {
+        "direction": "O"
+      }
+    },
+    "components": {
+      "toggle_0": {
+        "vlnv": "xilinx.com:module_ref:toggle:1.0",
+        "xci_name": "design_1_toggle_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "toggle",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "clk": {
+            "type": "clk",
+            "direction": "I"
+          },
+          "key1": {
+            "direction": "I"
+          },
+          "key2": {
+            "direction": "I"
+          },
+          "led1": {
+            "direction": "O"
+          }
+        }
+      },
+      "debouncer_0": {
+        "vlnv": "xilinx.com:module_ref:debouncer:1.0",
+        "xci_name": "design_1_debouncer_0_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "debouncer",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "SIGNAL_I": {
+            "direction": "I",
+            "left": "0",
+            "right": "0"
+          },
+          "CLK_I": {
+            "direction": "I"
+          },
+          "SIGNAL_O": {
+            "direction": "O",
+            "left": "0",
+            "right": "0"
+          }
+        }
+      },
+      "debouncer_1": {
+        "vlnv": "xilinx.com:module_ref:debouncer:1.0",
+        "xci_name": "design_1_debouncer_0_1",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "debouncer",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "SIGNAL_I": {
+            "direction": "I",
+            "left": "0",
+            "right": "0"
+          },
+          "CLK_I": {
+            "direction": "I"
+          },
+          "SIGNAL_O": {
+            "direction": "O",
+            "left": "0",
+            "right": "0"
+          }
+        }
+      }
+    },
+    "nets": {
+      "debouncer_0_SIGNAL_O": {
+        "ports": [
+          "debouncer_0/SIGNAL_O",
+          "toggle_0/key1"
+        ]
+      },
+      "debouncer_1_SIGNAL_O": {
+        "ports": [
+          "debouncer_1/SIGNAL_O",
+          "toggle_0/key2"
+        ]
+      },
+      "CLK_I_0_1": {
+        "ports": [
+          "clk",
+          "debouncer_0/CLK_I",
+          "debouncer_1/CLK_I",
+          "toggle_0/clk"
+        ]
+      },
+      "SIGNAL_I_0_1": {
+        "ports": [
+          "key1",
+          "debouncer_0/SIGNAL_I"
+        ]
+      },
+      "SIGNAL_I_1_1": {
+        "ports": [
+          "key2",
+          "debouncer_1/SIGNAL_I"
+        ]
+      },
+      "toggle_0_led1": {
+        "ports": [
+          "toggle_0/led1",
+          "led1"
+        ]
+      }
+    }
   }
 }
