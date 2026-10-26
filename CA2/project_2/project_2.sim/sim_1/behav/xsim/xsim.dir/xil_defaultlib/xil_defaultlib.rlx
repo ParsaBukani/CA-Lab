@@ -1,0 +1,17 @@
+0.6
+2018.3
+Dec  7 2018
+00:33:28
+G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/ARM.v,1793009430,verilog,,G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/EXE_Stage.v,,ARM,,,,,,,,
+G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/ARM_tb.v,1792998940,verilog,,,,ARM_tb,,,,,,,,
+G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/EXE_Stage.v,1792998940,verilog,,G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/EXE_Stage_Reg.v,,EXE_Stage,,,,,,,,
+G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/EXE_Stage_Reg.v,1792998940,verilog,,G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/ID_Stage.v,,EXE_Stage_Reg,,,,,,,,
+G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/ID_Stage.v,1792998940,verilog,,G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/ID_Stage_Reg.v,,ID_Stage,,,,,,,,
+G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/ID_Stage_Reg.v,1792998940,verilog,,G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/IF_Stage.v,,ID_Stage_Reg,,,,,,,,
+G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/IF_Stage.v,1792998940,verilog,,G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/IF_Stage_Reg.v,,IF_Stage,,,,,,,,
+G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/IF_Stage_Reg.v,1792998940,verilog,,G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/MEM_Stage.v,,IF_Stage_Reg,,,,,,,,
+G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/MEM_Stage.v,1792998940,verilog,,G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/MEM_Stage_Reg.v,,MEM_Stage,,,,,,,,
+G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/MEM_Stage_Reg.v,1792998940,verilog,,G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/WB_Stage.v,,MEM_Stage_Reg,,,,,,,,
+G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/WB_Stage.v,1792998940,verilog,,G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/ARM_tb.v,,WB_Stage,,,,,,,,
+G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/project_2/project_2.sim/sim_1/behav/xsim/glbl.v,1544155481,verilog,,,,glbl,,,,,,,,
+G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/project_2/project_2.srcs/sources_1/ip/dist_mem_gen_0/sim/dist_mem_gen_0.v,1793010029,verilog,,G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/ARM.v,,dist_mem_gen_0,,,,,,,,

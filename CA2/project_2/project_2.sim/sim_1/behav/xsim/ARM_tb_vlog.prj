@@ -1,0 +1,20 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  \
+"../../../../project_2.srcs/sources_1/ip/dist_mem_gen_0/sim/dist_mem_gen_0.v" \
+"../../../../../CA2/ARM.v" \
+"../../../../../CA2/EXE_Stage.v" \
+"../../../../../CA2/EXE_Stage_Reg.v" \
+"../../../../../CA2/ID_Stage.v" \
+"../../../../../CA2/ID_Stage_Reg.v" \
+"../../../../../CA2/IF_Stage.v" \
+"../../../../../CA2/IF_Stage_Reg.v" \
+"../../../../../CA2/MEM_Stage.v" \
+"../../../../../CA2/MEM_Stage_Reg.v" \
+"../../../../../CA2/WB_Stage.v" \
+"../../../../../CA2/ARM_tb.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort
