@@ -12,15 +12,20 @@ module ARM(input clk, rst,
     output [3:0]  EXE_EXE_CMD, EXE_Dest,
     output [31:0] EXE_Val_Rn, EXE_Val_Rm,
     output [11:0] EXE_Shift_operand,
-    output [23:0] EXE_Signed_imm_24);
+    output [23:0] EXE_Signed_imm_24,
+    // ---- EXE stage debug outputs (for ILA) ----
+    output [31:0] EXE_ALU_res, EXE_Branch_address,
+    output [3:0]  EXE_status_bits, SR,
+    output        MEM_WB_EN, MEM_MEM_R_EN, MEM_MEM_W_EN,
+    output [31:0] MEM_ALU_res, MEM_Val_Rm,
+    output [3:0]  MEM_Dest);
 
     // ---------- signals not implemented yet -> tied to 0 ----------
     wire        freeze       = 1'b0;   // hazard unit (later)
     wire        hazard       = 1'b0;   // hazard unit (later)
-    wire        Branch_taken = 1'b0;   // EXE stage (later)
-    wire [31:0] BranchAddr   = 32'd0;  // EXE stage (later)
-    wire        flush        = 1'b0;   // = Branch_taken (later)
-    wire [3:0]  SR           = 4'b0000;// status register (later)
+    wire        Branch_taken = EXE_B;  // branch resolved in EXE
+    wire [31:0] BranchAddr   = EXE_Branch_address;
+    wire        flush        = Branch_taken;
     wire        WB_WB_EN     = 1'b0;   // WB stage (later)
     wire [31:0] WB_Value     = 32'd0;  // WB stage (later)
     wire [3:0]  WB_Dest      = 4'd0;   // WB stage (later)
@@ -71,11 +76,33 @@ module ARM(input clk, rst,
         .Shift_operand(EXE_Shift_operand), .Signed_imm_24(EXE_Signed_imm_24),
         .Dest(EXE_Dest));
 
-    // ------------------------- EXE / MEM / WB (still pass-through) -------------------------
-    EXE_Stage exe_stage(.clk(clk), .rst(rst), .PC_in(EXE_pc), .Instruction_in(EXE_instruction),
+    // ------------------------- EXE -------------------------
+    wire exe_WB_EN, exe_MEM_R_EN, exe_MEM_W_EN;
+    wire [31:0] exe_Val_Rm;
+    wire [3:0]  exe_Dest;
+
+    EXE_Stage exe_stage(.clk(clk), .rst(rst),
+        .PC_in(EXE_pc), .Instruction_in(EXE_instruction),
+        .WB_EN_in(EXE_WB_EN), .MEM_R_EN_in(EXE_MEM_R_EN), .MEM_W_EN_in(EXE_MEM_W_EN),
+        .S(EXE_S), .EXE_CMD(EXE_EXE_CMD),
+        .Val_Rn(EXE_Val_Rn), .Val_Rm_in(EXE_Val_Rm), .imm(EXE_imm),
+        .Shift_operand(EXE_Shift_operand), .Signed_imm_24(EXE_Signed_imm_24),
+        .Dest_in(EXE_Dest),
+        .WB_EN(exe_WB_EN), .MEM_R_EN(exe_MEM_R_EN), .MEM_W_EN(exe_MEM_W_EN),
+        .ALU_res(EXE_ALU_res), .Val_Rm(exe_Val_Rm), .Dest(exe_Dest),
+        .Branch_address(EXE_Branch_address),
+        .status_bits(EXE_status_bits), .SR(SR),
         .PC(exe_pc_pass), .Instruction(exe_inst_pass));
-    EXE_Stage_Reg exe_mem(.clk(clk), .rst(rst), .PC_in(exe_pc_pass), .Instruction_in(exe_inst_pass),
+
+    EXE_Stage_Reg exe_mem(.clk(clk), .rst(rst),
+        .WB_EN_in(exe_WB_EN), .MEM_R_EN_in(exe_MEM_R_EN), .MEM_W_EN_in(exe_MEM_W_EN),
+        .ALU_res_in(EXE_ALU_res), .Val_Rm_in(exe_Val_Rm), .Dest_in(exe_Dest),
+        .PC_in(exe_pc_pass), .Instruction_in(exe_inst_pass),
+        .WB_EN(MEM_WB_EN), .MEM_R_EN(MEM_MEM_R_EN), .MEM_W_EN(MEM_MEM_W_EN),
+        .ALU_res(MEM_ALU_res), .Val_Rm(MEM_Val_Rm), .Dest(MEM_Dest),
         .PC(MEM_pc), .Instruction(MEM_instruction));
+
+    // ------------------------- MEM / WB (still pass-through) -------------------------
     MEM_Stage mem_stage(.clk(clk), .rst(rst), .PC_in(MEM_pc), .Instruction_in(MEM_instruction),
         .PC(mem_pc_pass), .Instruction(mem_inst_pass));
     MEM_Stage_Reg mem_wb(.clk(clk), .rst(rst), .PC_in(mem_pc_pass), .Instruction_in(mem_inst_pass),

@@ -12,6 +12,9 @@ module ARM_FPGA_wrapper(input clk, key1);
     wire [31:0] EXE_Val_Rn, EXE_Val_Rm;
     wire [11:0] EXE_Shift_operand;
     wire [23:0] EXE_Signed_imm_24;
+    wire [31:0] EXE_ALU_res, EXE_Branch_address, MEM_ALU_res, MEM_Val_Rm;
+    wire [3:0]  EXE_status_bits, SR, MEM_Dest;
+    wire        MEM_WB_EN, MEM_MEM_R_EN, MEM_MEM_W_EN;
 
     debouncer deb_inst(.SIGNAL_I(key1), .CLK_I(clk), .SIGNAL_O(deb_out));
     assign rst = ~deb_out;
@@ -27,9 +30,13 @@ module ARM_FPGA_wrapper(input clk, key1);
         .EXE_B(EXE_B), .EXE_S(EXE_S), .EXE_imm(EXE_imm),
         .EXE_EXE_CMD(EXE_EXE_CMD), .EXE_Dest(EXE_Dest),
         .EXE_Val_Rn(EXE_Val_Rn), .EXE_Val_Rm(EXE_Val_Rm),
-        .EXE_Shift_operand(EXE_Shift_operand), .EXE_Signed_imm_24(EXE_Signed_imm_24));
+        .EXE_Shift_operand(EXE_Shift_operand), .EXE_Signed_imm_24(EXE_Signed_imm_24),
+        .EXE_ALU_res(EXE_ALU_res), .EXE_Branch_address(EXE_Branch_address),
+        .EXE_status_bits(EXE_status_bits), .SR(SR),
+        .MEM_WB_EN(MEM_WB_EN), .MEM_MEM_R_EN(MEM_MEM_R_EN), .MEM_MEM_W_EN(MEM_MEM_W_EN),
+        .MEM_ALU_res(MEM_ALU_res), .MEM_Val_Rm(MEM_Val_Rm), .MEM_Dest(MEM_Dest));
 
-    // ILA must be re-customised to 26 probes (widths listed in the comments)
+    // ILA must be re-customised to 36 probes (widths listed in the comments)
     ila_0 ila_inst(.clk(clk),
         .probe0(rst),                 // 1
         .probe1(IF_pc),               // 32
@@ -56,5 +63,16 @@ module ARM_FPGA_wrapper(input clk, key1);
         .probe22(EXE_Shift_operand),  // 12
         .probe23(EXE_Signed_imm_24),  // 24
         .probe24(EXE_Val_Rn),         // 32
-        .probe25(EXE_Val_Rm));        // 32
+        .probe25(EXE_Val_Rm),         // 32
+        // ---- EXE stage (session 3) ----
+        .probe26(SR),                 // 4   status register {N,Z,C,V}
+        .probe27(EXE_status_bits),    // 4   ALU flags
+        .probe28(EXE_ALU_res),        // 32
+        .probe29(EXE_Branch_address), // 32
+        .probe30(MEM_WB_EN),          // 1
+        .probe31(MEM_MEM_R_EN),       // 1
+        .probe32(MEM_MEM_W_EN),       // 1
+        .probe33(MEM_ALU_res),        // 32
+        .probe34(MEM_Val_Rm),         // 32
+        .probe35(MEM_Dest));          // 4
 endmodule

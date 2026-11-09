@@ -10,6 +10,8 @@ module ARM_tb;
     wire [11:0] Shift_operand;
     wire [23:0] Signed_imm_24;
     wire [31:0] Val_Rn, Val_Rm;
+    wire [31:0] ALU_res, Branch_address;
+    wire [3:0]  status_bits, SR;
 
     ARM dut (
         .clk(clk), .rst(rst),
@@ -18,7 +20,9 @@ module ARM_tb;
         .EXE_B(B), .EXE_S(S), .EXE_imm(imm),
         .EXE_EXE_CMD(EXE_CMD), .EXE_Dest(Dest),
         .EXE_Val_Rn(Val_Rn), .EXE_Val_Rm(Val_Rm),
-        .EXE_Shift_operand(Shift_operand), .EXE_Signed_imm_24(Signed_imm_24)
+        .EXE_Shift_operand(Shift_operand), .EXE_Signed_imm_24(Signed_imm_24),
+        .EXE_ALU_res(ALU_res), .EXE_Branch_address(Branch_address),
+        .EXE_status_bits(status_bits), .SR(SR)
     );
 
     always #5 clk = ~clk;      // 100 MHz clock
