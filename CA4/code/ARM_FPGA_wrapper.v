@@ -65,7 +65,7 @@ module ARM_FPGA_wrapper(input clk, key1);
         .probe24(EXE_Val_Rn),         // 32
         .probe25(EXE_Val_Rm),         // 32
         // ---- EXE stage (session 3) ----
-        .probe26(SR),                 // 4   status register {N,Z,C,V}
+        .probe26(SR),                 // 4   status register {Z,C,N,V}
         .probe27(EXE_status_bits),    // 4   ALU flags
         .probe28(EXE_ALU_res),        // 32
         .probe29(EXE_Branch_address), // 32

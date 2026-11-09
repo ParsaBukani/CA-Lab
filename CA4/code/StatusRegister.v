@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// 4-bit status register SR = {N, Z, C, V}.
+// 4-bit status register SR = {Z, C, N, V}.
 // Loaded from the ALU status bits only when S (status update) is set.
 // Works on the FALLING edge so the instruction in ID sees the new flags
 // in the same cycle.

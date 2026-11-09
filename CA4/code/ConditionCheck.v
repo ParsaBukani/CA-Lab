@@ -1,13 +1,13 @@
 `timescale 1ns/1ps
-// Condition Check (Table 3).  SR = {N, Z, C, V}
+// Condition Check (Table 3).  SR = {Z, C, N, V}
 module ConditionCheck(
     input      [3:0] cond,
     input      [3:0] SR,
     output reg       cond_state
 );
-    wire N = SR[3];
-    wire Z = SR[2];
-    wire C = SR[1];
+    wire Z = SR[3];
+    wire C = SR[2];
+    wire N = SR[1];
     wire V = SR[0];
 
     always @(*) begin
