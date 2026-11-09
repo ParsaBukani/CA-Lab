@@ -20,7 +20,7 @@ module EXE_Stage(
     output [31:0] Branch_address,
     // status
     output [3:0]  status_bits,     // ALU flags (before the register)
-    output [3:0]  SR,              // status register output {N, Z, C, V}
+    output [3:0]  SR,              // status register output {Z, C, N, V}
     // pass-through (for tracing in the ILA)
     output [31:0] PC, Instruction
 );
@@ -33,7 +33,7 @@ module EXE_Stage(
     );
 
     ALU alu(
-        .Val1(Val_Rn), .Val2(Val2), .EXE_CMD(EXE_CMD), .C_in(SR[1]),
+        .Val1(Val_Rn), .Val2(Val2), .EXE_CMD(EXE_CMD), .C_in(SR[2]),
         .ALU_res(ALU_res), .status_bits(status_bits)
     );
 
