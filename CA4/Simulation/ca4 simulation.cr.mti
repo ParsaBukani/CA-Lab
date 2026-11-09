@@ -5,13 +5,6 @@ Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
 Top level modules:
 	ARM_tb
 
-} {} {}} {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ConditionCheck.v} {1 {vlog -work work -vopt -stats=none {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ConditionCheck.v}
-Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
--- Compiling module ConditionCheck
-
-Top level modules:
-	ConditionCheck
-
 } {} {}} {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ID_Stage_Reg.v} {1 {vlog -work work -vopt -stats=none {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ID_Stage_Reg.v}
 Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
 -- Compiling module ID_Stage_Reg
@@ -40,26 +33,12 @@ Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
 Top level modules:
 	ID_Stage
 
-} {} {}} {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/StatusRegister.v} {1 {vlog -work work -vopt -stats=none {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/StatusRegister.v}
-Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
--- Compiling module StatusRegister
-
-Top level modules:
-	StatusRegister
-
 } {} {}} {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ControlUnit.v} {1 {vlog -work work -vopt -stats=none {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ControlUnit.v}
 Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
 -- Compiling module ControlUnit
 
 Top level modules:
 	ControlUnit
-
-} {} {}} {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ALU.v} {1 {vlog -work work -vopt -stats=none {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ALU.v}
-Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
--- Compiling module ALU
-
-Top level modules:
-	ALU
 
 } {} {}} {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/EXE_Stage_Reg.v} {1 {vlog -work work -vopt -stats=none {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/EXE_Stage_Reg.v}
 Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
@@ -74,20 +53,6 @@ Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
 
 Top level modules:
 	IF_Stage
-
-} {} {}} {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/Val2Generator.v} {1 {vlog -work work -vopt -stats=none {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/Val2Generator.v}
-Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
--- Compiling module Val2Generator
-
-Top level modules:
-	Val2Generator
-
-} {} {}} {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/EXE_Stage.v} {1 {vlog -work work -vopt -stats=none {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/EXE_Stage.v}
-Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020
--- Compiling module EXE_Stage
-
-Top level modules:
-	EXE_Stage
 
 } {} {}} {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/RegisterFile.v} {1 {vlog -work work -vopt -stats=none {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/RegisterFile.v}
 Model Technology ModelSim SE-64 vlog 2020.4 Compiler 2020.10 Oct 13 2020

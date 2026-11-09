@@ -10,30 +10,30 @@ z2
 cModel Technology
 dC:/modeltech64_2020.4/examples
 vALU
-!s110 1794221146
+!s110 1794222308
 Z0 VDg1SIo80bB@j0V0VzS_@n1
 r1
 !s85 0
 !i10b 1
-!s100 37f^ALYbfjQ]iBzLH^Y:P3
-I]D=:O>7N;CR@<Z6I`7fmj1
+!s100 gWM6P8jnPU:bVfRag]?VI1
+Iifm6bj;3bGT6<aiKCVL<c3
 Z1 dG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/Simulation
-w1794219122
+Z2 w1794222198
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ALU.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ALU.v
-!i122 18
-L0 7 54
-Z2 OL;L;2020.4;71
+!i122 36
+L0 8 56
+Z3 OL;L;2020.4;71
 31
-!s108 1794221145.000000
+!s108 1794222307.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ALU.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ALU.v|
 !i113 0
-Z3 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
-Z4 tCvgOpt 0
+Z4 o-work work -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z5 tCvgOpt 0
 n@a@l@u
 vARM
-!s110 1794221147
+!s110 1794222309
 R0
 r1
 !s85 0
@@ -41,22 +41,22 @@ r1
 !s100 ioKXiadbK6aVnW9?]IB?10
 I7liHY8_C2Q6kPVllN6V1A0
 R1
-Z5 w1794219123
+Z6 w1794219123
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ARM.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ARM.v
-!i122 19
+!i122 37
 L0 2 111
-R2
+R3
 31
-!s108 1794221147.000000
+!s108 1794222308.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ARM.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ARM.v|
 !i113 0
-R3
 R4
+R5
 n@a@r@m
 vARM_tb
-!s110 1794221148
+!s110 1794222310
 R0
 r1
 !s85 0
@@ -64,45 +64,45 @@ r1
 !s100 QcEXdQ9i^X0;DlWal;aI43
 Ia>@oei?B9E]izBA1D;bXg3
 R1
-R5
+R6
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ARM_tb.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ARM_tb.v
-!i122 20
+!i122 38
 L0 3 34
-R2
+R3
 31
-!s108 1794221148.000000
+!s108 1794222309.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ARM_tb.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ARM_tb.v|
 !i113 0
-R3
 R4
+R5
 n@a@r@m_tb
 vConditionCheck
-!s110 1794221150
+!s110 1794222311
 R0
 r1
 !s85 0
 !i10b 1
-!s100 T?k8XW=6PJiLLB3hEEc6g0
-IleAZPg=XS3emX`n:^1Ac42
+!s100 oT?4mn9IhLT0B7^PSTK1S2
+IadJoDNXSGb1HX=DB7hnF?1
 R1
-w1793973430
+R2
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ConditionCheck.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ConditionCheck.v
-!i122 21
+!i122 39
 L0 3 31
-R2
+R3
 31
-!s108 1794221149.000000
+!s108 1794222310.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ConditionCheck.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ConditionCheck.v|
 !i113 0
-R3
 R4
+R5
 n@condition@check
 vControlUnit
-!s110 1794221151
+!s110 1794222312
 R0
 r1
 !s85 0
@@ -113,42 +113,42 @@ R1
 w1793973433
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ControlUnit.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ControlUnit.v
-!i122 22
+!i122 40
 L0 5 69
-R2
+R3
 31
-!s108 1794221150.000000
+!s108 1794222311.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ControlUnit.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ControlUnit.v|
 !i113 0
-R3
 R4
+R5
 n@control@unit
 vEXE_Stage
-!s110 1794221152
+!s110 1794222313
 R0
 r1
 !s85 0
 !i10b 1
-!s100 Dzk534lAH2D0?B8S[h@fO1
-I4oO0[eMCXhJD>5EFAi@AA0
+!s100 F_h6<0HioZV7_][EOM=;R0
+I@<6H;@BEGdI?4PD]n:8Cz0
 R1
-R5
+R2
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/EXE_Stage.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/EXE_Stage.v
-!i122 23
+!i122 41
 L0 3 53
-R2
+R3
 31
-!s108 1794221151.000000
+!s108 1794222312.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/EXE_Stage.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/EXE_Stage.v|
 !i113 0
-R3
 R4
+R5
 n@e@x@e_@stage
 vEXE_Stage_Reg
-!s110 1794221154
+!s110 1794222314
 R0
 r1
 !s85 0
@@ -156,22 +156,22 @@ r1
 !s100 f4TF_>HZEgNB>nL7IVWWA3
 IK7nXO?JO9bOH]IfN7iG^Z2
 R1
-R5
+R6
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/EXE_Stage_Reg.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/EXE_Stage_Reg.v
-!i122 24
+!i122 42
 L0 3 24
-R2
+R3
 31
-!s108 1794221153.000000
+!s108 1794222313.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/EXE_Stage_Reg.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/EXE_Stage_Reg.v|
 !i113 0
-R3
 R4
+R5
 n@e@x@e_@stage_@reg
 vID_Stage
-!s110 1794221155
+!s110 1794222315
 R0
 r1
 !s85 0
@@ -182,19 +182,19 @@ R1
 w1793973435
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ID_Stage.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ID_Stage.v
-!i122 25
+!i122 43
 L0 3 79
-R2
+R3
 31
-!s108 1794221154.000000
+!s108 1794222314.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ID_Stage.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ID_Stage.v|
 !i113 0
-R3
 R4
+R5
 n@i@d_@stage
 vID_Stage_Reg
-!s110 1794221157
+!s110 1794222316
 R0
 r1
 !s85 0
@@ -205,19 +205,19 @@ R1
 w1793973437
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ID_Stage_Reg.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ID_Stage_Reg.v
-!i122 26
+!i122 44
 L0 3 36
-R2
+R3
 31
-!s108 1794221156.000000
+!s108 1794222316.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ID_Stage_Reg.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/ID_Stage_Reg.v|
 !i113 0
-R3
 R4
+R5
 n@i@d_@stage_@reg
 vIF_Stage
-!s110 1794221158
+!s110 1794222317
 R0
 r1
 !s85 0
@@ -225,22 +225,22 @@ r1
 !s100 <2DP^5_Bn<;:JmPCl=kNE3
 IRLVJ:fj3F7IBkfkK4P20a2
 R1
-Z6 w1793973440
+Z7 w1793973440
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/IF_Stage.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/IF_Stage.v
-!i122 27
+!i122 45
 L0 2 27
-R2
+R3
 31
-!s108 1794221158.000000
+!s108 1794222317.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/IF_Stage.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/IF_Stage.v|
 !i113 0
-R3
 R4
+R5
 n@i@f_@stage
 vIF_Stage_Reg
-!s110 1794221160
+!s110 1794222319
 R0
 r1
 !s85 0
@@ -248,45 +248,45 @@ r1
 !s100 _Ca3VY85eEJFY1AL9a_BY3
 I@gGDeJgPhHHE:DHhl;NXC0
 R1
-R6
+R7
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/IF_Stage_Reg.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/IF_Stage_Reg.v
-!i122 28
+!i122 46
 L0 2 9
-R2
+R3
 31
-!s108 1794221159.000000
+!s108 1794222318.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/IF_Stage_Reg.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/IF_Stage_Reg.v|
 !i113 0
-R3
 R4
+R5
 n@i@f_@stage_@reg
 vInstruction_Memory
-!s110 1794221161
+!s110 1794222320
 R0
 r1
 !s85 0
 !i10b 1
 !s100 TkXFCbKOWBkEl2OCSh0[70
-IZIb>;C`BOHRbk=oDQzQaN1
+IcWYfH8jB5[j>ka=IC1JLh3
 R1
-w1794221127
-8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/Instruction_Memory.v
-FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/Instruction_Memory.v
-!i122 29
-L0 9 60
 R2
-31
-!s108 1794221160.000000
-!s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/Instruction_Memory.v|
-!s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/Instruction_Memory.v|
-!i113 0
+8G:\My Drive\Semester 7\CA Lab\CA-Lab\CA4\code\Instruction_Memory.v
+FG:\My Drive\Semester 7\CA Lab\CA-Lab\CA4\code\Instruction_Memory.v
+!i122 47
+L0 9 60
 R3
+31
+!s108 1794222319.000000
+!s107 G:\My Drive\Semester 7\CA Lab\CA-Lab\CA4\code\Instruction_Memory.v|
+!s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:\My Drive\Semester 7\CA Lab\CA-Lab\CA4\code\Instruction_Memory.v|
+!i113 0
 R4
+R5
 n@instruction_@memory
 vMEM_Stage
-!s110 1794221162
+!s110 1794222321
 R0
 r1
 !s85 0
@@ -294,22 +294,22 @@ r1
 !s100 ZmNSY_6of1>mGGb@InWAS1
 IF3K8_8Rnl3SY`cIVR15FL1
 R1
-Z7 w1793973441
+Z8 w1793973441
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/MEM_Stage.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/MEM_Stage.v
-!i122 30
-Z8 L0 2 5
-R2
+!i122 48
+Z9 L0 2 5
+R3
 31
-!s108 1794221161.000000
+!s108 1794222320.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/MEM_Stage.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/MEM_Stage.v|
 !i113 0
-R3
 R4
+R5
 n@m@e@m_@stage
 vMEM_Stage_Reg
-!s110 1794221164
+!s110 1794222322
 R0
 r1
 !s85 0
@@ -317,22 +317,22 @@ r1
 !s100 f^g[Q<OSA8aj[5LPUQF;00
 IHMBG?H`_T]n4@Yb>R4iXV3
 R1
-R7
+R8
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/MEM_Stage_Reg.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/MEM_Stage_Reg.v
-!i122 31
+!i122 49
 L0 2 8
-R2
+R3
 31
-!s108 1794221163.000000
+!s108 1794222321.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/MEM_Stage_Reg.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/MEM_Stage_Reg.v|
 !i113 0
-R3
 R4
+R5
 n@m@e@m_@stage_@reg
 vRegisterFile
-!s110 1794221166
+!s110 1794222323
 R0
 r1
 !s85 0
@@ -340,22 +340,22 @@ r1
 !s100 KVQeZ90Q?OBbdAfj0Pl9R2
 IGo=kUmOUm[OzL5`EBh1<m2
 R1
-Z9 w1793973442
+Z10 w1793973442
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/RegisterFile.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/RegisterFile.v
-!i122 32
+!i122 50
 L0 6 27
-R2
+R3
 31
-!s108 1794221164.000000
+!s108 1794222322.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/RegisterFile.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/RegisterFile.v|
 !i113 0
-R3
 R4
+R5
 n@register@file
 vStatusRegister
-!s110 1794221167
+!s110 1794222324
 R0
 r1
 !s85 0
@@ -363,45 +363,45 @@ r1
 !s100 9giCccRZ]1d2PZ__<g;7V2
 Iz21`]6Od67d[hAOLA^AT@2
 R1
-R5
+R2
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/StatusRegister.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/StatusRegister.v
-!i122 33
+!i122 51
 L0 6 13
-R2
+R3
 31
-!s108 1794221166.000000
+!s108 1794222323.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/StatusRegister.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/StatusRegister.v|
 !i113 0
-R3
 R4
+R5
 n@status@register
 vVal2Generator
-!s110 1794221169
+!s110 1794222325
 R0
 r1
 !s85 0
 !i10b 1
-!s100 _MHVER6cTj9HU>cIk:Tcb0
-IccI2MR>DQA]e@GjD5D;^41
+!s100 bMSWAH`I5HEXYGz0fS7cf1
+Ic>IVmoPVGj4G_TaBRCeUJ2
 R1
-R5
+w1794222199
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/Val2Generator.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/Val2Generator.v
-!i122 34
-L0 6 19
-R2
+!i122 52
+L0 7 34
+R3
 31
-!s108 1794221168.000000
+!s108 1794222324.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/Val2Generator.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/Val2Generator.v|
 !i113 0
-R3
 R4
+R5
 n@val2@generator
 vWB_Stage
-!s110 1794221170
+!s110 1794222326
 R0
 r1
 !s85 0
@@ -409,17 +409,17 @@ r1
 !s100 DoboASLBa@a7Q?FAIUOc@2
 Id:8llZd4W]Va[<[hke5W82
 R1
-R9
+R10
 8G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/WB_Stage.v
 FG:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/WB_Stage.v
-!i122 35
-R8
-R2
+!i122 53
+R9
+R3
 31
-!s108 1794221169.000000
+!s108 1794222325.000000
 !s107 G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/WB_Stage.v|
 !s90 -reportprogress|300|-work|work|-vopt|-stats=none|G:/My Drive/Semester 7/CA Lab/CA-Lab/CA4/code/WB_Stage.v|
 !i113 0
-R3
 R4
+R5
 n@w@b_@stage
