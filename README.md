@@ -36,10 +36,9 @@ Other CA folders may vary; inspect actual paths before acting.
 ```text
 Read AGENTS.md (GPT/Astra) or CLAUDE.md (Claude Code) at the repository root.
 Target: CA[NUMBER].
-Read CA[NUMBER]/Description/ fully. Inspect its existing code and the previous CA.
-Implement the missing requirements inside CA[NUMBER] only.
+Read terget ca Description fully. Inspect its existing code and the previous CA.
+Implement the missing requirements.
 The inherited implementation is verified: preserve it unchanged, adding new code instead.
-If modifying verified logic is unavoidable, explain and ask first.
 Run available verification. Report changed files, results, and blockers.
 Do not commit or push.
 ```
@@ -70,6 +69,7 @@ Run available tests. Do not change files; report findings and exact file locatio
 Summarize work on CA[NUMBER] for my teammate: implemented features,
 files added or changed, tests run and results, remaining work, and any risks.
 Do not change files or commit.
+Do not make it long and timeconsuming.
 ```
 
 Replace `[NUMBER]` and `[TASK]` before sending. Each teammate can use the same prompts with their own agent.
