@@ -1,7 +1,7 @@
 Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2018.3 (win64) Build 2405991 Thu Dec  6 23:38:27 MST 2018
-| Date             : Mon Oct 26 14:32:32 2026
+| Date             : Mon Nov 16 14:03:46 2026
 | Host             : AHURA running 64-bit major release  (build 9200)
 | Command          : report_power -file ARM_FPGA_wrapper_power_routed.rpt -pb ARM_FPGA_wrapper_power_summary_routed.pb -rpx ARM_FPGA_wrapper_power_routed.rpx
 | Design           : ARM_FPGA_wrapper
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 0.101        |
+| Total On-Chip Power (W)  | 0.109        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 0.011        |
-| Device Static (W)        | 0.090        |
+| Dynamic (W)              | 0.018        |
+| Device Static (W)        | 0.091        |
 | Effective TJA (C/W)      | 11.5         |
-| Max Ambient (C)          | 83.8         |
-| Junction Temperature (C) | 26.2         |
+| Max Ambient (C)          | 83.7         |
+| Junction Temperature (C) | 26.3         |
 | Confidence Level         | Medium       |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -52,20 +52,20 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.006 |        4 |       --- |             --- |
-| Slice Logic              |    <0.001 |     4757 |       --- |             --- |
-|   LUT as Logic           |    <0.001 |     1140 |     17600 |            6.48 |
-|   LUT as Shift Register  |    <0.001 |      222 |      6000 |            3.70 |
-|   Register               |    <0.001 |     2699 |     35200 |            7.67 |
-|   CARRY4                 |    <0.001 |       45 |      4400 |            1.02 |
+| Clocks                   |     0.009 |        4 |       --- |             --- |
+| Slice Logic              |     0.001 |     9878 |       --- |             --- |
+|   LUT as Logic           |    <0.001 |     2521 |     17600 |           14.32 |
+|   LUT as Shift Register  |    <0.001 |      577 |      6000 |            9.62 |
+|   Register               |    <0.001 |     4978 |     35200 |           14.14 |
+|   CARRY4                 |    <0.001 |      163 |      4400 |            3.70 |
 |   LUT as Distributed RAM |    <0.001 |       24 |      6000 |            0.40 |
-|   F7/F8 Muxes            |    <0.001 |       49 |     17600 |            0.28 |
-|   Others                 |     0.000 |      231 |       --- |             --- |
-| Signals                  |     0.001 |     3836 |       --- |             --- |
-| Block RAM                |     0.003 |        9 |        60 |           15.00 |
+|   F7/F8 Muxes            |    <0.001 |      185 |     17600 |            1.05 |
+|   Others                 |     0.000 |      562 |       --- |             --- |
+| Signals                  |     0.002 |     7459 |       --- |             --- |
+| Block RAM                |     0.006 |       17 |        60 |           28.33 |
 | I/O                      |    <0.001 |        2 |       100 |            2.00 |
-| Static Power             |     0.090 |          |           |                 |
-| Total                    |     0.101 |          |           |                 |
+| Static Power             |     0.091 |          |           |                 |
+| Total                    |     0.109 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -75,7 +75,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) |
 +-----------+-------------+-----------+-------------+------------+
-| Vccint    |       1.000 |     0.014 |       0.010 |      0.004 |
+| Vccint    |       1.000 |     0.022 |       0.018 |      0.004 |
 | Vccaux    |       1.800 |     0.005 |       0.000 |      0.005 |
 | Vcco33    |       3.300 |     0.000 |       0.000 |      0.000 |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |
@@ -152,13 +152,14 @@ Table of Contents
 +--------------------------+-----------+
 | Name                     | Power (W) |
 +--------------------------+-----------+
-| ARM_FPGA_wrapper         |     0.011 |
+| ARM_FPGA_wrapper         |     0.018 |
+|   ARM_inst               |     0.001 |
 |   dbg_hub                |     0.002 |
 |     inst                 |     0.002 |
 |       BSCANID.u_xsdbm_id |     0.002 |
-|   ila_inst               |     0.008 |
-|     inst                 |     0.008 |
-|       ila_core_inst      |     0.008 |
+|   ila_inst               |     0.015 |
+|     inst                 |     0.015 |
+|       ila_core_inst      |     0.015 |
 +--------------------------+-----------+
 
 

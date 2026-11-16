@@ -4,17 +4,75 @@ module ARM_FPGA_wrapper(input clk, key1);
     wire [31:0] IF_pc, IF_instruction, ID_pc, ID_instruction;
     wire [31:0] EXE_pc, EXE_instruction, MEM_pc, MEM_instruction;
     wire [31:0] WB_pc, WB_instruction;
+
+    wire        ID_Two_src;
+    wire [3:0]  ID_src1, ID_src2;
+    wire        EXE_WB_EN, EXE_MEM_R_EN, EXE_MEM_W_EN, EXE_B, EXE_S, EXE_imm;
+    wire [3:0]  EXE_EXE_CMD, EXE_Dest;
+    wire [31:0] EXE_Val_Rn, EXE_Val_Rm;
+    wire [11:0] EXE_Shift_operand;
+    wire [23:0] EXE_Signed_imm_24;
+    wire [31:0] EXE_ALU_res, EXE_Branch_address, MEM_ALU_res, MEM_Val_Rm;
+    wire [3:0]  EXE_status_bits, SR, MEM_Dest;
+    wire        MEM_WB_EN, MEM_MEM_R_EN, MEM_MEM_W_EN;
+
     debouncer deb_inst(.SIGNAL_I(key1), .CLK_I(clk), .SIGNAL_O(deb_out));
     assign rst = ~deb_out;
+
     ARM ARM_inst(.clk(clk), .rst(rst),
         .IF_pc(IF_pc), .IF_instruction(IF_instruction),
         .ID_pc(ID_pc), .ID_instruction(ID_instruction),
         .EXE_pc(EXE_pc), .EXE_instruction(EXE_instruction),
         .MEM_pc(MEM_pc), .MEM_instruction(MEM_instruction),
-        .WB_pc(WB_pc), .WB_instruction(WB_instruction));
-    ila_0 ila_inst(.clk(clk), .probe0(rst),
-        .probe1(IF_pc), .probe2(ID_pc), .probe3(EXE_pc),
-        .probe4(MEM_pc), .probe5(WB_pc),
-        .probe6(IF_instruction), .probe7(ID_instruction),
-        .probe8(EXE_instruction), .probe9(MEM_instruction), .probe10(WB_instruction));
+        .WB_pc(WB_pc), .WB_instruction(WB_instruction),
+        .ID_Two_src(ID_Two_src), .ID_src1(ID_src1), .ID_src2(ID_src2),
+        .EXE_WB_EN(EXE_WB_EN), .EXE_MEM_R_EN(EXE_MEM_R_EN), .EXE_MEM_W_EN(EXE_MEM_W_EN),
+        .EXE_B(EXE_B), .EXE_S(EXE_S), .EXE_imm(EXE_imm),
+        .EXE_EXE_CMD(EXE_EXE_CMD), .EXE_Dest(EXE_Dest),
+        .EXE_Val_Rn(EXE_Val_Rn), .EXE_Val_Rm(EXE_Val_Rm),
+        .EXE_Shift_operand(EXE_Shift_operand), .EXE_Signed_imm_24(EXE_Signed_imm_24),
+        .EXE_ALU_res(EXE_ALU_res), .EXE_Branch_address(EXE_Branch_address),
+        .EXE_status_bits(EXE_status_bits), .SR(SR),
+        .MEM_WB_EN(MEM_WB_EN), .MEM_MEM_R_EN(MEM_MEM_R_EN), .MEM_MEM_W_EN(MEM_MEM_W_EN),
+        .MEM_ALU_res(MEM_ALU_res), .MEM_Val_Rm(MEM_Val_Rm), .MEM_Dest(MEM_Dest));
+
+    // ILA must be re-customised to 36 probes (widths listed in the comments)
+    ila_0 ila_inst(.clk(clk),
+        .probe0(rst),                 // 1
+        .probe1(IF_pc),               // 32
+        .probe2(ID_pc),               // 32
+        .probe3(EXE_pc),              // 32
+        .probe4(MEM_pc),              // 32
+        .probe5(WB_pc),               // 32
+        .probe6(IF_instruction),      // 32
+        .probe7(ID_instruction),      // 32
+        .probe8(EXE_instruction),     // 32
+        .probe9(MEM_instruction),     // 32
+        .probe10(WB_instruction),     // 32
+        .probe11(EXE_B),              // 1
+        .probe12(EXE_S),              // 1
+        .probe13(EXE_imm),            // 1
+        .probe14(EXE_WB_EN),          // 1
+        .probe15(ID_Two_src),         // 1
+        .probe16(EXE_MEM_W_EN),       // 1
+        .probe17(EXE_MEM_R_EN),       // 1
+        .probe18(EXE_Dest),           // 4
+        .probe19(EXE_EXE_CMD),        // 4
+        .probe20(ID_src1),            // 4
+        .probe21(ID_src2),            // 4
+        .probe22(EXE_Shift_operand),  // 12
+        .probe23(EXE_Signed_imm_24),  // 24
+        .probe24(EXE_Val_Rn),         // 32
+        .probe25(EXE_Val_Rm),         // 32
+        // ---- EXE stage (session 3) ----
+        .probe26(SR),                 // 4   status register {Z,C,N,V}
+        .probe27(EXE_status_bits),    // 4   ALU flags
+        .probe28(EXE_ALU_res),        // 32
+        .probe29(EXE_Branch_address), // 32
+        .probe30(MEM_WB_EN),          // 1
+        .probe31(MEM_MEM_R_EN),       // 1
+        .probe32(MEM_MEM_W_EN),       // 1
+        .probe33(MEM_ALU_res),        // 32
+        .probe34(MEM_Val_Rm),         // 32
+        .probe35(MEM_Dest));          // 4
 endmodule
