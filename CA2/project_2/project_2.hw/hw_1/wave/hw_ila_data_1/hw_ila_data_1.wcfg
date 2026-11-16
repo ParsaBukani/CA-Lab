@@ -9,15 +9,15 @@
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="535850fs"></ZoomStartTime>
-      <ZoomEndTime time="545631fs"></ZoomEndTime>
-      <Cursor1Time time="539000fs"></Cursor1Time>
+      <ZoomStartTime time="507105fs"></ZoomStartTime>
+      <ZoomEndTime time="523506fs"></ZoomEndTime>
+      <Cursor1Time time="520000fs"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
       <NameColumnWidth column_width="323"></NameColumnWidth>
-      <ValueColumnWidth column_width="269"></ValueColumnWidth>
+      <ValueColumnWidth column_width="261"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="6" />
+   <WVObjectSize size="42" />
    <wave_markers>
    </wave_markers>
    <wvobject fp_name="rst" type="logic">
@@ -27,6 +27,151 @@
       <obj_property name="Radix">HEXRADIX</obj_property>
       <obj_property name="LABELRADIX">true</obj_property>
       <obj_property name="WaveformStyle">STYLE_DIGITAL</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_ALU_res" type="array">
+      <obj_property name="ElementShortName">EXE_ALU_res[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXE_ALU_res[31:0]</obj_property>
+      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_B" type="logic">
+      <obj_property name="ElementShortName">EXE_B</obj_property>
+      <obj_property name="ObjectShortName">EXE_B</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_Branch_address" type="array">
+      <obj_property name="ElementShortName">EXE_Branch_address[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXE_Branch_address[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_Dest" type="array">
+      <obj_property name="ElementShortName">EXE_Dest[3:0]</obj_property>
+      <obj_property name="ObjectShortName">EXE_Dest[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_EXE_CMD" type="array">
+      <obj_property name="ElementShortName">EXE_EXE_CMD[3:0]</obj_property>
+      <obj_property name="ObjectShortName">EXE_EXE_CMD[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_MEM_R_EN" type="logic">
+      <obj_property name="ElementShortName">EXE_MEM_R_EN</obj_property>
+      <obj_property name="ObjectShortName">EXE_MEM_R_EN</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_MEM_W_EN" type="logic">
+      <obj_property name="ElementShortName">EXE_MEM_W_EN</obj_property>
+      <obj_property name="ObjectShortName">EXE_MEM_W_EN</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_S" type="logic">
+      <obj_property name="ElementShortName">EXE_S</obj_property>
+      <obj_property name="ObjectShortName">EXE_S</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_Shift_operand" type="array">
+      <obj_property name="ElementShortName">EXE_Shift_operand[11:0]</obj_property>
+      <obj_property name="ObjectShortName">EXE_Shift_operand[11:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_Signed_imm_24" type="array">
+      <obj_property name="ElementShortName">EXE_Signed_imm_24[23:0]</obj_property>
+      <obj_property name="ObjectShortName">EXE_Signed_imm_24[23:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_Val_Rm" type="array">
+      <obj_property name="ElementShortName">EXE_Val_Rm[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXE_Val_Rm[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_Val_Rn" type="array">
+      <obj_property name="ElementShortName">EXE_Val_Rn[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXE_Val_Rn[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_WB_EN" type="logic">
+      <obj_property name="ElementShortName">EXE_WB_EN</obj_property>
+      <obj_property name="ObjectShortName">EXE_WB_EN</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_imm" type="logic">
+      <obj_property name="ElementShortName">EXE_imm</obj_property>
+      <obj_property name="ObjectShortName">EXE_imm</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_instruction" type="array">
+      <obj_property name="ElementShortName">EXE_instruction[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXE_instruction[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_pc" type="array">
+      <obj_property name="ElementShortName">EXE_pc[31:0]</obj_property>
+      <obj_property name="ObjectShortName">EXE_pc[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="EXE_status_bits" type="array">
+      <obj_property name="ElementShortName">EXE_status_bits[3:0]</obj_property>
+      <obj_property name="ObjectShortName">EXE_status_bits[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="ID_Two_src" type="logic">
+      <obj_property name="ElementShortName">ID_Two_src</obj_property>
+      <obj_property name="ObjectShortName">ID_Two_src</obj_property>
+   </wvobject>
+   <wvobject fp_name="ID_instruction" type="array">
+      <obj_property name="ElementShortName">ID_instruction[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ID_instruction[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="ID_pc" type="array">
+      <obj_property name="ElementShortName">ID_pc[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ID_pc[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="ID_src1" type="array">
+      <obj_property name="ElementShortName">ID_src1[3:0]</obj_property>
+      <obj_property name="ObjectShortName">ID_src1[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="ID_src2" type="array">
+      <obj_property name="ElementShortName">ID_src2[3:0]</obj_property>
+      <obj_property name="ObjectShortName">ID_src2[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="IF_instruction" type="array">
+      <obj_property name="ElementShortName">IF_instruction[31:0]</obj_property>
+      <obj_property name="ObjectShortName">IF_instruction[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="IF_pc" type="array">
+      <obj_property name="ElementShortName">IF_pc[31:0]</obj_property>
+      <obj_property name="ObjectShortName">IF_pc[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="MEM_ALU_res" type="array">
+      <obj_property name="ElementShortName">MEM_ALU_res[31:0]</obj_property>
+      <obj_property name="ObjectShortName">MEM_ALU_res[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="MEM_Dest" type="array">
+      <obj_property name="ElementShortName">MEM_Dest[3:0]</obj_property>
+      <obj_property name="ObjectShortName">MEM_Dest[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="MEM_MEM_R_EN" type="logic">
+      <obj_property name="ElementShortName">MEM_MEM_R_EN</obj_property>
+      <obj_property name="ObjectShortName">MEM_MEM_R_EN</obj_property>
+   </wvobject>
+   <wvobject fp_name="MEM_MEM_W_EN" type="logic">
+      <obj_property name="ElementShortName">MEM_MEM_W_EN</obj_property>
+      <obj_property name="ObjectShortName">MEM_MEM_W_EN</obj_property>
+   </wvobject>
+   <wvobject fp_name="MEM_Val_Rm" type="array">
+      <obj_property name="ElementShortName">MEM_Val_Rm[31:0]</obj_property>
+      <obj_property name="ObjectShortName">MEM_Val_Rm[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="MEM_WB_EN" type="logic">
+      <obj_property name="ElementShortName">MEM_WB_EN</obj_property>
+      <obj_property name="ObjectShortName">MEM_WB_EN</obj_property>
+   </wvobject>
+   <wvobject fp_name="MEM_instruction" type="array">
+      <obj_property name="ElementShortName">MEM_instruction[31:0]</obj_property>
+      <obj_property name="ObjectShortName">MEM_instruction[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="MEM_pc" type="array">
+      <obj_property name="ElementShortName">MEM_pc[31:0]</obj_property>
+      <obj_property name="ObjectShortName">MEM_pc[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="SR" type="array">
+      <obj_property name="ElementShortName">SR[3:0]</obj_property>
+      <obj_property name="ObjectShortName">SR[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="WB_instruction" type="array">
+      <obj_property name="ElementShortName">WB_instruction[31:0]</obj_property>
+      <obj_property name="ObjectShortName">WB_instruction[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="WB_pc" type="array">
+      <obj_property name="ElementShortName">WB_pc[31:0]</obj_property>
+      <obj_property name="ObjectShortName">WB_pc[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="rst" type="logic">
+      <obj_property name="ElementShortName">rst</obj_property>
+      <obj_property name="ObjectShortName">rst</obj_property>
    </wvobject>
    <wvobject fp_name="IF_pc" type="array">
       <obj_property name="DisplayName">FullPathName</obj_property>
