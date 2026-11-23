@@ -1,33 +1,22 @@
 # CA5 simulation
 
-`ARM_tb.v` resets the processor, runs the 47-instruction PDF program, waits for
-its final branch, and prints actual versus expected R0–R6 values with PASS/FAIL.
-The processor and instruction ROM are unchanged by the testbench simplification.
+ARM has only `clk` and `rst` ports. The testbench generates a 10 ns clock,
+releases reset at 21 ns, and pauses after 4 us. There are no result checks or
+register copies. Inspect the actual register file: `ARM_tb/dut/id_stage/rf/regs`.
 
-Expected final signed values:
-
-```text
-R0=1024  R1=-2147483648  R2=-1073741824
-R3=41    R4=8192         R5=-123  R6=10
-```
-
-Only R1–R4 form the sorted sequence. Intermediate instructions, writeback values,
-flags, and hazard signals can be inspected in the waveform; the automatic check
-covers final registers only.
-
-## ModelSim / Questa
-
-In the Transcript, use your local repository path:
+In ModelSim's Transcript (use your repository path):
 
 ```tcl
 cd C:/path/to/CA-Lab/CA5/Simulation
 do run.do
 ```
 
-Look for PASS in the Transcript. The wave window shows the registers and pipeline
-signals. Use signed decimal radix to compare negative values with the PDF.
+The script runs 4 us and adds the register array to the waveform. Expand `regs`
+and use signed decimal radix. Expected final R0–R6 from the PDF:
 
-## Vivado
+```text
+1024, -2147483648, -1073741824, 41, 8192, -123, 10
+```
 
 In a fresh Vivado Tcl session:
 
@@ -35,16 +24,10 @@ In a fresh Vivado Tcl session:
 source C:/path/to/CA-Lab/CA5/Simulation/run_vivado.tcl
 ```
 
-The script creates a behavioral simulation project and runs the same testbench.
-Look for PASS and inspect R0–R6. No ILA IP or FPGA wrapper is needed for simulation.
+It runs the same stimulus and shows the actual register array. For manual setup,
+use ARM_tb as the simulation top and run 4 us. Exclude ARM_FPGA_wrapper.v and
+debouncer.vhd from behavioral simulation. The board wrapper now connects only
+the debounced reset and clock; the previous debug-port ILA instance is removed.
 
-## Icarus
-
-From the repository root, with Icarus on PATH:
-
-```sh
-sh CA5/Simulation/run_iverilog.sh +vcd
-```
-
-In the provided workspace, first source `/workspace/ca-lab-tools/activate.sh`.
-The simplified testbench passes with Icarus. ModelSim and Vivado were not run here.
+Icarus compile/run: `sh CA5/Simulation/run_iverilog.sh` (Icarus must be on PATH).
+ModelSim/Vivado execution and FPGA synthesis were not verified here.

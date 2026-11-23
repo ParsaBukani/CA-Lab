@@ -11,7 +11,7 @@ vlog -sv $C/Instruction_Memory.v $C/IF_Stage.v $C/IF_Stage_Reg.v \
      $C/RegisterFile.v $C/ControlUnit.v $C/ConditionCheck.v $C/ID_Stage.v $C/ID_Stage_Reg.v \
      $C/Val2Generator.v $C/ALU.v $C/StatusRegister.v $C/EXE_Stage.v $C/EXE_Stage_Reg.v \
      $C/Data_Memory.v $C/MEM_Stage.v $C/MEM_Stage_Reg.v $C/WB_Stage.v \
-     $C/Hazard_Detection_Unit.v $C/Reg_Debug_Mirror.v \
+     $C/Hazard_Detection_Unit.v \
      $C/ARM.v $C/ARM_tb.v
 
 vsim -onfinish stop -voptargs=+acc work.ARM_tb
@@ -64,9 +64,8 @@ add wave                    sim:/ARM_tb/dut/WB_MEM_R_EN
 add wave -radix unsigned    sim:/ARM_tb/dut/WB_Dest
 add wave -radix decimal     sim:/ARM_tb/dut/WB_Value
 
-add wave -divider "Registers R0..R6"
-add wave -radix decimal     sim:/ARM_tb/R0 sim:/ARM_tb/R1 sim:/ARM_tb/R2 sim:/ARM_tb/R3
-add wave -radix decimal     sim:/ARM_tb/R4 sim:/ARM_tb/R5 sim:/ARM_tb/R6
+add wave -divider "Register file"
+add wave -radix decimal sim:/ARM_tb/dut/id_stage/rf/regs
 
-run -all
+run 4 us
 wave zoom full

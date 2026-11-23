@@ -1,31 +1,31 @@
 `timescale 1ns/1ps
-module ARM(input clk, rst,
-    output [31:0] IF_pc, IF_instruction,
-    output [31:0] ID_pc, ID_instruction,
-    output [31:0] EXE_pc, EXE_instruction,
-    output [31:0] MEM_pc, MEM_instruction,
-    output [31:0] WB_pc, WB_instruction,
-    // ---- ID stage debug outputs (for ILA) ----
-    output        ID_Two_src,
-    output [3:0]  ID_src1, ID_src2,
-    output        EXE_WB_EN, EXE_MEM_R_EN, EXE_MEM_W_EN, EXE_B, EXE_S, EXE_imm,
-    output [3:0]  EXE_EXE_CMD, EXE_Dest,
-    output [31:0] EXE_Val_Rn, EXE_Val_Rm,
-    output [11:0] EXE_Shift_operand,
-    output [23:0] EXE_Signed_imm_24,
-    // ---- EXE stage debug outputs (for ILA) ----
-    output [31:0] EXE_ALU_res, EXE_Branch_address,
-    output [3:0]  EXE_status_bits, SR,
-    output        MEM_WB_EN, MEM_MEM_R_EN, MEM_MEM_W_EN,
-    output [31:0] MEM_ALU_res, MEM_Val_Rm,
-    output [3:0]  MEM_Dest,
-    // ---- CA5: MEM / WB / hazard debug outputs (for ILA) ----
-    output        Hazard_Detected, freeze_out,
-    output [31:0] MEM_Mem_res,
-    output        WB_WB_EN, WB_MEM_R_EN,
-    output [31:0] WB_Value,
-    output [3:0]  WB_Dest,
-    output [31:0] R0, R1, R2, R3, R4, R5, R6);
+module ARM(input clk, rst);
+    wire [31:0] IF_pc, IF_instruction;
+    wire [31:0] ID_pc, ID_instruction;
+    wire [31:0] EXE_pc, EXE_instruction;
+    wire [31:0] MEM_pc, MEM_instruction;
+    wire [31:0] WB_pc, WB_instruction;
+    // ---- ID stage internal signals ----
+    wire        ID_Two_src;
+    wire [3:0]  ID_src1, ID_src2;
+    wire        EXE_WB_EN, EXE_MEM_R_EN, EXE_MEM_W_EN, EXE_B, EXE_S, EXE_imm;
+    wire [3:0]  EXE_EXE_CMD, EXE_Dest;
+    wire [31:0] EXE_Val_Rn, EXE_Val_Rm;
+    wire [11:0] EXE_Shift_operand;
+    wire [23:0] EXE_Signed_imm_24;
+    // ---- EXE stage internal signals ----
+    wire [31:0] EXE_ALU_res, EXE_Branch_address;
+    wire [3:0]  EXE_status_bits, SR;
+    wire        MEM_WB_EN, MEM_MEM_R_EN, MEM_MEM_W_EN;
+    wire [31:0] MEM_ALU_res, MEM_Val_Rm;
+    wire [3:0]  MEM_Dest;
+    // ---- CA5: MEM / WB / hazard internal signals ----
+    wire        Hazard_Detected;
+    wire [31:0] MEM_Mem_res;
+    wire        WB_WB_EN, WB_MEM_R_EN;
+    wire [31:0] WB_Value;
+    wire [3:0]  WB_Dest;
+
 
     // ---------- CA5: hazard unit and WB stage are now connected ----------
     wire        Branch_taken = EXE_B;  // branch resolved in EXE
@@ -37,7 +37,6 @@ module ARM(input clk, rst,
     //    discards IF/ID and ID/EXE, and the PC must load the branch target.
     wire        hazard = Hazard_Detected;
     wire        freeze = Hazard_Detected & ~Branch_taken;
-    assign freeze_out = freeze;
 
     wire [31:0] id_pc_pass, id_inst_pass, exe_pc_pass, exe_inst_pass;
     wire [31:0] mem_pc_pass, mem_inst_pass, wb_pc_pass, wb_inst_pass;
@@ -148,8 +147,4 @@ module ARM(input clk, rst,
         .MEM_Dest(MEM_Dest), .MEM_WB_EN(MEM_WB_EN),
         .hazard_detected(Hazard_Detected));
 
-    // ------------------------- R0..R6 for the ILA -------------------------
-    Reg_Debug_Mirror reg_dbg(.clk(clk), .rst(rst),
-        .Dest_WB(WB_Dest), .Result_WB(WB_Value), .writeBackEn(WB_WB_EN),
-        .R0(R0), .R1(R1), .R2(R2), .R3(R3), .R4(R4), .R5(R5), .R6(R6));
 endmodule

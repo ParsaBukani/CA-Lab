@@ -21,5 +21,5 @@ add_wave /ARM_tb/clk /ARM_tb/rst
 add_wave /ARM_tb/dut/IF_pc /ARM_tb/dut/EXE_pc
 add_wave /ARM_tb/dut/Hazard_Detected /ARM_tb/dut/freeze
 add_wave /ARM_tb/dut/EXE_WB_EN /ARM_tb/dut/EXE_MEM_R_EN /ARM_tb/dut/EXE_MEM_W_EN
-add_wave /ARM_tb/R0 /ARM_tb/R1 /ARM_tb/R2 /ARM_tb/R3 /ARM_tb/R4 /ARM_tb/R5 /ARM_tb/R6
-run all
+add_wave -radix dec /ARM_tb/dut/id_stage/rf/regs
+run 4 us
