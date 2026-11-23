@@ -2,19 +2,23 @@
 #   cd <path>/CA5/Simulation
 #   do run.do
 cd [file dirname [file normalize [info script]]]
-if {[file exists work]} { vdel -lib work -all }
+catch {quit -sim}
+if {[file exists work]} { vdel -lib [file normalize work] -all }
 vlib work
+vmap work [file normalize work]
 
 # board-only files (ARM_FPGA_wrapper.v, debouncer.vhd) are NOT compiled
 set C ../code
-vlog -sv $C/Instruction_Memory.v $C/IF_Stage.v $C/IF_Stage_Reg.v \
+vlog $C/Instruction_Memory.v $C/IF_Stage.v $C/IF_Stage_Reg.v \
      $C/RegisterFile.v $C/ControlUnit.v $C/ConditionCheck.v $C/ID_Stage.v $C/ID_Stage_Reg.v \
      $C/Val2Generator.v $C/ALU.v $C/StatusRegister.v $C/EXE_Stage.v $C/EXE_Stage_Reg.v \
      $C/Data_Memory.v $C/MEM_Stage.v $C/MEM_Stage_Reg.v $C/WB_Stage.v \
      $C/Hazard_Detection_Unit.v \
      $C/ARM.v $C/ARM_tb.v
 
-vsim -onfinish stop -voptargs=+acc work.ARM_tb
+# Legacy ModelSim workaround for "Vopt Compiler ... Unexpected signal: 11".
+# Skip optimization and keep internal register-file signals visible.
+vsim -novopt -onfinish stop work.ARM_tb
 
 add wave -divider "Clock / Reset"
 add wave sim:/ARM_tb/clk
