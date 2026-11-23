@@ -1,34 +1,42 @@
 `timescale 1ns/1ps
-module ARM(input clk, rst,
-    output [31:0] IF_pc, IF_instruction,
-    output [31:0] ID_pc, ID_instruction,
-    output [31:0] EXE_pc, EXE_instruction,
-    output [31:0] MEM_pc, MEM_instruction,
-    output [31:0] WB_pc, WB_instruction,
-    // ---- ID stage debug outputs (for ILA) ----
-    output        ID_Two_src,
-    output [3:0]  ID_src1, ID_src2,
-    output        EXE_WB_EN, EXE_MEM_R_EN, EXE_MEM_W_EN, EXE_B, EXE_S, EXE_imm,
-    output [3:0]  EXE_EXE_CMD, EXE_Dest,
-    output [31:0] EXE_Val_Rn, EXE_Val_Rm,
-    output [11:0] EXE_Shift_operand,
-    output [23:0] EXE_Signed_imm_24,
-    // ---- EXE stage debug outputs (for ILA) ----
-    output [31:0] EXE_ALU_res, EXE_Branch_address,
-    output [3:0]  EXE_status_bits, SR,
-    output        MEM_WB_EN, MEM_MEM_R_EN, MEM_MEM_W_EN,
-    output [31:0] MEM_ALU_res, MEM_Val_Rm,
-    output [3:0]  MEM_Dest);
+module ARM(input clk, rst);
+    wire [31:0] IF_pc, IF_instruction;
+    wire [31:0] ID_pc, ID_instruction;
+    wire [31:0] EXE_pc, EXE_instruction;
+    wire [31:0] MEM_pc, MEM_instruction;
+    wire [31:0] WB_pc, WB_instruction;
+    // ---- ID stage internal signals ----
+    wire        ID_Two_src;
+    wire [3:0]  ID_src1, ID_src2;
+    wire        EXE_WB_EN, EXE_MEM_R_EN, EXE_MEM_W_EN, EXE_B, EXE_S, EXE_imm;
+    wire [3:0]  EXE_EXE_CMD, EXE_Dest;
+    wire [31:0] EXE_Val_Rn, EXE_Val_Rm;
+    wire [11:0] EXE_Shift_operand;
+    wire [23:0] EXE_Signed_imm_24;
+    // ---- EXE stage internal signals ----
+    wire [31:0] EXE_ALU_res, EXE_Branch_address;
+    wire [3:0]  EXE_status_bits, SR;
+    wire        MEM_WB_EN, MEM_MEM_R_EN, MEM_MEM_W_EN;
+    wire [31:0] MEM_ALU_res, MEM_Val_Rm;
+    wire [3:0]  MEM_Dest;
+    // ---- CA5: MEM / WB / hazard internal signals ----
+    wire        Hazard_Detected;
+    wire [31:0] MEM_Mem_res;
+    wire        WB_WB_EN, WB_MEM_R_EN;
+    wire [31:0] WB_Value;
+    wire [3:0]  WB_Dest;
 
-    // ---------- signals not implemented yet -> tied to 0 ----------
-    wire        freeze       = 1'b0;   // hazard unit (later)
-    wire        hazard       = 1'b0;   // hazard unit (later)
+
+    // ---------- CA5: hazard unit and WB stage are now connected ----------
     wire        Branch_taken = EXE_B;  // branch resolved in EXE
     wire [31:0] BranchAddr   = EXE_Branch_address;
     wire        flush        = Branch_taken;
-    wire        WB_WB_EN     = 1'b0;   // WB stage (later)
-    wire [31:0] WB_Value     = 32'd0;  // WB stage (later)
-    wire [3:0]  WB_Dest      = 4'd0;   // WB stage (later)
+    // Hazard_Detected (from the hazard unit below):
+    //  - zeroes the control signals entering ID/EXE (bubble, MUX in ID_Stage)
+    //  - freezes PC and IF/ID.  A taken branch has priority: its flush already
+    //    discards IF/ID and ID/EXE, and the PC must load the branch target.
+    wire        hazard = Hazard_Detected;
+    wire        freeze = Hazard_Detected & ~Branch_taken;
 
     wire [31:0] id_pc_pass, id_inst_pass, exe_pc_pass, exe_inst_pass;
     wire [31:0] mem_pc_pass, mem_inst_pass, wb_pc_pass, wb_inst_pass;
@@ -102,11 +110,41 @@ module ARM(input clk, rst,
         .ALU_res(MEM_ALU_res), .Val_Rm(MEM_Val_Rm), .Dest(MEM_Dest),
         .PC(MEM_pc), .Instruction(MEM_instruction));
 
-    // ------------------------- MEM / WB (still pass-through) -------------------------
+    // ------------------------- MEM -------------------------
+    wire        mem_WB_EN, mem_MEM_R_EN;
+    wire [31:0] mem_ALU_res;
+    wire [3:0]  mem_Dest;
+    wire [31:0] WB_ALU_res, WB_Mem_res;
+    wire [3:0]  wb_reg_Dest;
+    wire        wb_reg_WB_EN;
+
     MEM_Stage mem_stage(.clk(clk), .rst(rst), .PC_in(MEM_pc), .Instruction_in(MEM_instruction),
-        .PC(mem_pc_pass), .Instruction(mem_inst_pass));
+        .PC(mem_pc_pass), .Instruction(mem_inst_pass),
+        .WB_EN_in(MEM_WB_EN), .MEM_R_EN_in(MEM_MEM_R_EN), .MEM_W_EN(MEM_MEM_W_EN),
+        .ALU_res_in(MEM_ALU_res), .Val_Rm(MEM_Val_Rm), .Dest_in(MEM_Dest),
+        .WB_EN(mem_WB_EN), .MEM_R_EN(mem_MEM_R_EN),
+        .ALU_res(mem_ALU_res), .Mem_res(MEM_Mem_res), .Dest(mem_Dest));
+
     MEM_Stage_Reg mem_wb(.clk(clk), .rst(rst), .PC_in(mem_pc_pass), .Instruction_in(mem_inst_pass),
-        .PC(WB_pc), .Instruction(WB_instruction));
+        .PC(WB_pc), .Instruction(WB_instruction),
+        .WB_EN_in(mem_WB_EN), .MEM_R_EN_in(mem_MEM_R_EN),
+        .ALU_res_in(mem_ALU_res), .Mem_res_in(MEM_Mem_res), .Dest_in(mem_Dest),
+        .WB_EN(wb_reg_WB_EN), .MEM_R_EN(WB_MEM_R_EN),
+        .ALU_res(WB_ALU_res), .Mem_res(WB_Mem_res), .Dest(wb_reg_Dest));
+
+    // ------------------------- WB -------------------------
     WB_Stage wb_stage(.clk(clk), .rst(rst), .PC_in(WB_pc), .Instruction_in(WB_instruction),
-        .PC(wb_pc_pass), .Instruction(wb_inst_pass));
+        .PC(wb_pc_pass), .Instruction(wb_inst_pass),
+        .WB_EN_in(wb_reg_WB_EN), .MEM_R_EN(WB_MEM_R_EN),
+        .ALU_res(WB_ALU_res), .Mem_res(WB_Mem_res), .Dest_in(wb_reg_Dest),
+        .WB_EN(WB_WB_EN), .WB_Value(WB_Value), .WB_Dest(WB_Dest));
+
+    // ------------------------- Hazard Detection Unit -------------------------
+    // ID sources vs. destinations in EXE (ID/EXE reg) and MEM (EXE/MEM reg)
+    Hazard_Detection_Unit hdu(
+        .src1(ID_src1), .src2(ID_src2), .Two_src(ID_Two_src),
+        .EXE_Dest(EXE_Dest), .EXE_WB_EN(EXE_WB_EN),
+        .MEM_Dest(MEM_Dest), .MEM_WB_EN(MEM_WB_EN),
+        .hazard_detected(Hazard_Detected));
+
 endmodule
