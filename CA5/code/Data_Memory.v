@@ -16,10 +16,8 @@ module Data_Memory #(parameter ADDR_W = 6) (     // m = 64 words, n = 6
     output [31:0]         data_out
 );
     reg [31:0] mem [0:(1<<ADDR_W)-1];
-    integer i;
-
-    // contents are not initialised by an init file; start from 0
-    initial for (i = 0; i < (1<<ADDR_W); i = i + 1) mem[i] = 32'd0;
+    // No initialization or reset of RAM contents, matching the CA5 handout.
+    // The benchmark stores each word before reading it.
 
     always @(posedge clk) begin
         if (MEM_W_EN)
