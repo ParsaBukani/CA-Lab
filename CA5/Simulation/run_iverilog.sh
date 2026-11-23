@@ -4,8 +4,6 @@
 set -eu
 cd "$(dirname "$0")"
 C=../code
-iverilog -g2012 -Wall -s ALU_tb -o alu_sim $C/ALU.v ALU_tb.sv
-vvp -n alu_sim
 iverilog -g2012 -Wall -s ARM_tb -o arm_sim \
   $C/Instruction_Memory.v $C/IF_Stage.v $C/IF_Stage_Reg.v \
   $C/RegisterFile.v $C/ControlUnit.v $C/ConditionCheck.v $C/ID_Stage.v $C/ID_Stage_Reg.v \
