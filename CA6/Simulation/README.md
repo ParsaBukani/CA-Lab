@@ -28,12 +28,12 @@ After `do run.do`, run the short test separately to examine simultaneous MEM/WB 
 
 ```tcl
 quit -sim
-vsim -novopt -onfinish stop ca6_work.Forwarding_tb
+vsim -voptargs=+acc -onfinish stop ca6_work.Forwarding_tb
 add wave -r sim:/Forwarding_tb/dut/*
 run -all
 ```
 
-For Questa versions that reject `-novopt`, use `-voptargs=+acc` in its place. The main script tries both forms. Both tests can also be run from the repository root with `sh CA6/Simulation/run_iverilog.sh`.
+Both tests can also be run from the repository root with `sh CA6/Simulation/run_iverilog.sh`.
 
 ## Later Vivado step
 
