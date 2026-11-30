@@ -6,10 +6,8 @@ vmap ca6_work [file normalize ca6_work]
 vlog -work ca6_work -f rtl.f
 vlog -sv -work ca6_work ../code/ARM_tb.v Forwarding_tb.v
 
-# Preserve the CA5 workaround for older optimizers. Newer Questa uses +acc.
-if {[catch {vsim -novopt -onfinish stop ca6_work.ARM_tb}]} {
-    vsim -voptargs=+acc -onfinish stop ca6_work.ARM_tb
-}
+# Keep internal signals visible in the optimized design for waveform inspection.
+vsim -voptargs=+acc -onfinish stop ca6_work.ARM_tb
 
 set tb sim:/ARM_tb
 set dut $tb/dut
