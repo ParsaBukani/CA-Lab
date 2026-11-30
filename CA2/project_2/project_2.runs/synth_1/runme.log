@@ -14,9 +14,9 @@ Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xc7z010'
 INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z010'
 INFO: Launching helper process for spawning children vivado processes
-INFO: Helper process launched with PID 28288 
+INFO: Helper process launched with PID 12980 
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:11 ; elapsed = 00:00:37 . Memory (MB): peak = 425.223 ; gain = 128.711
+Starting RTL Elaboration : Time (s): cpu = 00:00:28 ; elapsed = 00:01:11 . Memory (MB): peak = 424.277 ; gain = 128.352
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'ARM_FPGA_wrapper' [G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/ARM_FPGA_wrapper.v:2]
 INFO: [Synth 8-6085] Hierarchical reference on 'regs' stops possible memory inference [G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/CA2/RegisterFile.v:17]
@@ -216,7 +216,7 @@ WARNING: [Synth 8-3331] design blk_mem_gen_prim_wrapper__parameterized3 has unco
 WARNING: [Synth 8-3331] design blk_mem_gen_prim_wrapper__parameterized3 has unconnected port DINB[28]
 INFO: [Common 17-14] Message 'Synth 8-3331' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:02:46 ; elapsed = 00:03:36 . Memory (MB): peak = 776.578 ; gain = 480.066
+Finished RTL Elaboration : Time (s): cpu = 00:05:25 ; elapsed = 00:06:47 . Memory (MB): peak = 773.910 ; gain = 477.984
 ---------------------------------------------------------------------------------
 
 Report Check Netlist: 
@@ -330,13 +330,13 @@ INFO: [Common 17-14] Message 'Synth 8-3295' appears 100 times and further instan
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:02:48 ; elapsed = 00:03:41 . Memory (MB): peak = 776.578 ; gain = 480.066
+Finished Handling Custom Attributes : Time (s): cpu = 00:05:27 ; elapsed = 00:06:56 . Memory (MB): peak = 773.910 ; gain = 477.984
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:02:48 ; elapsed = 00:03:41 . Memory (MB): peak = 776.578 ; gain = 480.066
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:05:27 ; elapsed = 00:06:56 . Memory (MB): peak = 773.910 ; gain = 477.984
 ---------------------------------------------------------------------------------
 INFO: [Netlist 29-17] Analyzing 64 Unisim elements for replacement
-INFO: [Netlist 29-28] Unisim Transformation completed in 2 CPU seconds
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Device 21-403] Loading part xc7z010clg400-1
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
@@ -352,26 +352,26 @@ Parsing XDC File [G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/project_2/project_2.r
 Finished Parsing XDC File [G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/project_2/project_2.runs/synth_1/dont_touch.xdc]
 INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/project_2/project_2.runs/synth_1/dont_touch.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/ARM_FPGA_wrapper_propImpl.xdc].
 Resolution: To avoid this warning, move constraints listed in [.Xil/ARM_FPGA_wrapper_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 891.660 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 889.770 ; gain = 0.000
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 891.805 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 889.953 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 42 instances were transformed.
   CFGLUT5 => CFGLUT5 (SRLC32E, SRL16E): 36 instances
   CFGLUT5 => SRLC32E: 6 instances
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 891.805 ; gain = 0.000
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.235 . Memory (MB): peak = 891.930 ; gain = 0.125
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 889.953 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.321 . Memory (MB): peak = 890.207 ; gain = 0.254
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:03:15 ; elapsed = 00:04:20 . Memory (MB): peak = 891.930 ; gain = 595.418
+Finished Constraint Validation : Time (s): cpu = 00:06:16 ; elapsed = 00:08:01 . Memory (MB): peak = 890.207 ; gain = 594.281
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7z010clg400-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:03:15 ; elapsed = 00:04:20 . Memory (MB): peak = 891.930 ; gain = 595.418
+Finished Loading Part and Timing Information : Time (s): cpu = 00:06:16 ; elapsed = 00:08:01 . Memory (MB): peak = 890.207 ; gain = 594.281
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
@@ -379,7 +379,7 @@ Start Applying 'set_property' XDC Constraints
 Applied set_property DONT_TOUCH = true for ila_inst/inst. (constraint file  {G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/project_2/project_2.runs/synth_1/dont_touch.xdc}, line 10).
 Applied set_property DONT_TOUCH = true for ila_inst. (constraint file  auto generated constraint, line ).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:03:15 ; elapsed = 00:04:21 . Memory (MB): peak = 891.930 ; gain = 595.418
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:06:17 ; elapsed = 00:08:02 . Memory (MB): peak = 890.207 ; gain = 594.281
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-5545] ROM "instruction" won't be mapped to RAM because address size (32) is larger than maximum supported(25)
 INFO: [Synth 8-802] inferred FSM for state register 'current_state_reg' in module 'xsdbs_v1_0_2_reg_p2s__parameterized2'
@@ -452,7 +452,7 @@ INFO: [Synth 8-3898] No Re-encoding of one hot register 'current_state_reg' in m
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3898] No Re-encoding of one hot register 'current_state_reg' in module 'xsdbs_v1_0_2_reg_p2s__parameterized1'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:03:20 ; elapsed = 00:04:31 . Memory (MB): peak = 891.930 ; gain = 595.418
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:06:28 ; elapsed = 00:08:20 . Memory (MB): peak = 890.207 ; gain = 594.281
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -1195,7 +1195,7 @@ INFO: [Synth 8-3333] propagating constant 0 across sequential element (ila_inst/
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (ila_inst/inst/\ila_core_inst/u_ila_regs/slaveRegDo_mux_1_reg[14] )
 INFO: [Synth 8-3333] propagating constant 0 across sequential element (ila_inst/inst/\ila_core_inst/u_ila_regs/slaveRegDo_mux_1_reg[15] )
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:04:02 ; elapsed = 00:05:18 . Memory (MB): peak = 891.930 ; gain = 595.418
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:08:00 ; elapsed = 00:10:04 . Memory (MB): peak = 890.207 ; gain = 594.281
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP and Shift Register Reporting
@@ -1222,13 +1222,13 @@ Report RTL Partitions:
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:04:32 ; elapsed = 00:05:50 . Memory (MB): peak = 891.930 ; gain = 595.418
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:08:56 ; elapsed = 00:11:04 . Memory (MB): peak = 890.207 ; gain = 594.281
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:05:06 ; elapsed = 00:06:26 . Memory (MB): peak = 995.449 ; gain = 698.938
+Finished Timing Optimization : Time (s): cpu = 00:10:36 ; elapsed = 00:12:52 . Memory (MB): peak = 998.879 ; gain = 702.953
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP and Shift Register Reporting
@@ -1254,7 +1254,7 @@ Report RTL Partitions:
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:05:08 ; elapsed = 00:06:28 . Memory (MB): peak = 996.449 ; gain = 699.938
+Finished Technology Mapping : Time (s): cpu = 00:10:48 ; elapsed = 00:13:05 . Memory (MB): peak = 999.930 ; gain = 704.004
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -1278,7 +1278,7 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:05:09 ; elapsed = 00:06:29 . Memory (MB): peak = 996.449 ; gain = 699.938
+Finished IO Insertion : Time (s): cpu = 00:10:52 ; elapsed = 00:13:10 . Memory (MB): peak = 999.930 ; gain = 704.004
 ---------------------------------------------------------------------------------
 
 Report Check Netlist: 
@@ -1291,7 +1291,7 @@ Report Check Netlist:
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:05:09 ; elapsed = 00:06:29 . Memory (MB): peak = 996.449 ; gain = 699.938
+Finished Renaming Generated Instances : Time (s): cpu = 00:10:53 ; elapsed = 00:13:10 . Memory (MB): peak = 999.930 ; gain = 704.004
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -1303,25 +1303,25 @@ Report RTL Partitions:
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:05:10 ; elapsed = 00:06:30 . Memory (MB): peak = 996.449 ; gain = 699.938
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:10:55 ; elapsed = 00:13:12 . Memory (MB): peak = 999.930 ; gain = 704.004
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:05:10 ; elapsed = 00:06:30 . Memory (MB): peak = 996.449 ; gain = 699.938
+Finished Renaming Generated Ports : Time (s): cpu = 00:10:55 ; elapsed = 00:13:13 . Memory (MB): peak = 999.930 ; gain = 704.004
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:05:10 ; elapsed = 00:06:30 . Memory (MB): peak = 996.449 ; gain = 699.938
+Finished Handling Custom Attributes : Time (s): cpu = 00:10:56 ; elapsed = 00:13:14 . Memory (MB): peak = 999.930 ; gain = 704.004
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:05:10 ; elapsed = 00:06:30 . Memory (MB): peak = 996.449 ; gain = 699.938
+Finished Renaming Generated Nets : Time (s): cpu = 00:10:56 ; elapsed = 00:13:14 . Memory (MB): peak = 999.930 ; gain = 704.004
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP and Shift Register Reporting
@@ -1519,18 +1519,18 @@ Report Instance Areas:
 |135   |  deb_inst                                                                |debouncer                                       |    29|
 +------+--------------------------------------------------------------------------+------------------------------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:05:10 ; elapsed = 00:06:30 . Memory (MB): peak = 996.449 ; gain = 699.938
+Finished Writing Synthesis Report : Time (s): cpu = 00:10:56 ; elapsed = 00:13:14 . Memory (MB): peak = 999.930 ; gain = 704.004
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 1253 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:02:01 ; elapsed = 00:06:03 . Memory (MB): peak = 996.449 ; gain = 584.586
-Synthesis Optimization Complete : Time (s): cpu = 00:05:10 ; elapsed = 00:06:30 . Memory (MB): peak = 996.449 ; gain = 699.938
+Synthesis Optimization Runtime : Time (s): cpu = 00:04:51 ; elapsed = 00:12:25 . Memory (MB): peak = 999.930 ; gain = 587.707
+Synthesis Optimization Complete : Time (s): cpu = 00:10:57 ; elapsed = 00:13:15 . Memory (MB): peak = 999.930 ; gain = 704.004
 INFO: [Project 1-571] Translating synthesized netlist
 INFO: [Netlist 29-17] Analyzing 707 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Chipscope 16-324] Core: ila_inst UUID: b65d52e4-76d5-562d-b429-2afca0f6d0a3 
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 996.449 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 999.930 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 554 instances were transformed.
   CFGLUT5 => CFGLUT5 (SRLC32E, SRL16E): 36 instances
@@ -1542,11 +1542,11 @@ INFO: [Project 1-111] Unisim Transformation Summary:
 INFO: [Common 17-83] Releasing license: Synthesis
 367 Infos, 191 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:05:14 ; elapsed = 00:06:36 . Memory (MB): peak = 996.449 ; gain = 699.938
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 996.449 ; gain = 0.000
+synth_design: Time (s): cpu = 00:11:12 ; elapsed = 00:13:33 . Memory (MB): peak = 999.930 ; gain = 704.004
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 999.930 ; gain = 0.000
 WARNING: [Constraints 18-5210] No constraints selected for write.
 Resolution: This message can indicate that there are no constraints for the design, or it can indicate that the used_in flags are set such that the constraints are ignored. This later case is used when running synth_design to not write synthesis constraints to the resulting checkpoint. Instead, project constraints are read when the synthesized design is opened.
 INFO: [Common 17-1381] The checkpoint 'G:/My Drive/Semester 7/CA Lab/CA-Lab/CA2/project_2/project_2.runs/synth_1/ARM_FPGA_wrapper.dcp' has been generated.
-write_checkpoint: Time (s): cpu = 00:00:02 ; elapsed = 00:00:08 . Memory (MB): peak = 996.449 ; gain = 0.000
+write_checkpoint: Time (s): cpu = 00:00:06 ; elapsed = 00:00:11 . Memory (MB): peak = 999.930 ; gain = 0.000
 INFO: [runtcl-4] Executing : report_utilization -file ARM_FPGA_wrapper_utilization_synth.rpt -pb ARM_FPGA_wrapper_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Mon Nov 23 14:43:41 2026...
+INFO: [Common 17-206] Exiting Vivado at Mon Nov 30 11:45:29 2026...
