@@ -10,7 +10,7 @@
       <Properties Property="FULL_PROBES.FILE" value="$_project_name_.runs/impl_1/ARM_FPGA_wrapper.ltx"/>
       <Properties Property="PROBES.FILE" value="$_project_name_.runs/impl_1/ARM_FPGA_wrapper.ltx"/>
       <Properties Property="PROGRAM.HW_BITSTREAM" value="$_project_name_.runs/impl_1/ARM_FPGA_wrapper.bit"/>
-      <Properties Property="SLR.COUNT" value="1"/>
+      <Properties Property="SLR.COUNT" value="55"/>
     </Object>
   </ObjectList>
   <ObjectList object_type="hw_ila" gui_info="">
@@ -23,7 +23,7 @@
     <Object name="rst" gui_info="Trigger Setup=0"/>
   </ObjectList>
   <probeset name="hw project" active="false">
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq32&apos;hXXXX_XXXX"/>
         <Option Id="COMPARE_VALUE.0" value="eq32&apos;hXXXX_XXXX"/>
@@ -96,7 +96,7 @@
         <net name="EXE_B"/>
       </nets>
     </probe>
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq32&apos;hXXXX_XXXX"/>
         <Option Id="COMPARE_VALUE.0" value="eq32&apos;hXXXX_XXXX"/>
@@ -148,7 +148,7 @@
         <net name="EXE_Branch_address[0]"/>
       </nets>
     </probe>
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq4&apos;hX"/>
         <Option Id="COMPARE_VALUE.0" value="eq4&apos;hX"/>
@@ -172,7 +172,7 @@
         <net name="EXE_Dest[0]"/>
       </nets>
     </probe>
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq4&apos;hX"/>
         <Option Id="COMPARE_VALUE.0" value="eq4&apos;hX"/>
@@ -259,7 +259,7 @@
         <net name="EXE_S"/>
       </nets>
     </probe>
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq12&apos;hXXX"/>
         <Option Id="COMPARE_VALUE.0" value="eq12&apos;hXXX"/>
@@ -291,7 +291,7 @@
         <net name="EXE_Shift_operand[0]"/>
       </nets>
     </probe>
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq24&apos;hXX_XXXX"/>
         <Option Id="COMPARE_VALUE.0" value="eq24&apos;hXX_XXXX"/>
@@ -335,7 +335,7 @@
         <net name="EXE_Signed_imm_24[0]"/>
       </nets>
     </probe>
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq32&apos;hXXXX_XXXX"/>
         <Option Id="COMPARE_VALUE.0" value="eq32&apos;hXXXX_XXXX"/>
@@ -387,7 +387,7 @@
         <net name="EXE_Val_Rm[0]"/>
       </nets>
     </probe>
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq32&apos;hXXXX_XXXX"/>
         <Option Id="COMPARE_VALUE.0" value="eq32&apos;hXXXX_XXXX"/>
@@ -481,7 +481,7 @@
         <net name="EXE_imm"/>
       </nets>
     </probe>
-    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+    <probe type="ila_data" busType="net" source="netlist" spec="ILA_DATA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="DISPLAY_AS_ENUM" value="1"/>
         <Option Id="DISPLAY_HINT" value=""/>
@@ -530,7 +530,7 @@
         <net name="EXE_instruction[0]"/>
       </nets>
     </probe>
-    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+    <probe type="ila_data" busType="net" source="netlist" spec="ILA_DATA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="DISPLAY_AS_ENUM" value="1"/>
         <Option Id="DISPLAY_HINT" value=""/>
@@ -579,7 +579,7 @@
         <net name="EXE_pc[0]"/>
       </nets>
     </probe>
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq4&apos;hX"/>
         <Option Id="COMPARE_VALUE.0" value="eq4&apos;hX"/>
@@ -624,7 +624,7 @@
         <net name="ID_Two_src"/>
       </nets>
     </probe>
-    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+    <probe type="ila_data" busType="net" source="netlist" spec="ILA_DATA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="DISPLAY_AS_ENUM" value="1"/>
         <Option Id="DISPLAY_HINT" value=""/>
@@ -673,7 +673,7 @@
         <net name="ID_instruction[0]"/>
       </nets>
     </probe>
-    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+    <probe type="ila_data" busType="net" source="netlist" spec="ILA_DATA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="DISPLAY_AS_ENUM" value="1"/>
         <Option Id="DISPLAY_HINT" value=""/>
@@ -722,7 +722,7 @@
         <net name="ID_pc[0]"/>
       </nets>
     </probe>
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq4&apos;hX"/>
         <Option Id="COMPARE_VALUE.0" value="eq4&apos;hX"/>
@@ -746,7 +746,7 @@
         <net name="ID_src1[0]"/>
       </nets>
     </probe>
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq4&apos;hX"/>
         <Option Id="COMPARE_VALUE.0" value="eq4&apos;hX"/>
@@ -770,7 +770,7 @@
         <net name="ID_src2[0]"/>
       </nets>
     </probe>
-    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+    <probe type="ila_data" busType="net" source="netlist" spec="ILA_DATA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="DISPLAY_AS_ENUM" value="1"/>
         <Option Id="DISPLAY_HINT" value=""/>
@@ -819,7 +819,7 @@
         <net name="IF_instruction[0]"/>
       </nets>
     </probe>
-    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+    <probe type="ila_data" busType="net" source="netlist" spec="ILA_DATA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="DISPLAY_AS_ENUM" value="1"/>
         <Option Id="DISPLAY_HINT" value=""/>
@@ -868,7 +868,7 @@
         <net name="IF_pc[0]"/>
       </nets>
     </probe>
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq32&apos;hXXXX_XXXX"/>
         <Option Id="COMPARE_VALUE.0" value="eq32&apos;hXXXX_XXXX"/>
@@ -920,7 +920,7 @@
         <net name="MEM_ALU_res[0]"/>
       </nets>
     </probe>
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq4&apos;hX"/>
         <Option Id="COMPARE_VALUE.0" value="eq4&apos;hX"/>
@@ -986,7 +986,7 @@
         <net name="MEM_MEM_W_EN"/>
       </nets>
     </probe>
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq32&apos;hXXXX_XXXX"/>
         <Option Id="COMPARE_VALUE.0" value="eq32&apos;hXXXX_XXXX"/>
@@ -1059,7 +1059,7 @@
         <net name="MEM_WB_EN"/>
       </nets>
     </probe>
-    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+    <probe type="ila_data" busType="net" source="netlist" spec="ILA_DATA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="DISPLAY_AS_ENUM" value="1"/>
         <Option Id="DISPLAY_HINT" value=""/>
@@ -1108,7 +1108,7 @@
         <net name="MEM_instruction[0]"/>
       </nets>
     </probe>
-    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+    <probe type="ila_data" busType="net" source="netlist" spec="ILA_DATA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="DISPLAY_AS_ENUM" value="1"/>
         <Option Id="DISPLAY_HINT" value=""/>
@@ -1157,7 +1157,7 @@
         <net name="MEM_pc[0]"/>
       </nets>
     </probe>
-    <probe type="ila" busType="bus" source="netlist" spec="ILA_V2_RT">
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq4&apos;hX"/>
         <Option Id="COMPARE_VALUE.0" value="eq4&apos;hX"/>
@@ -1181,7 +1181,7 @@
         <net name="SR[0]"/>
       </nets>
     </probe>
-    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+    <probe type="ila_data" busType="net" source="netlist" spec="ILA_DATA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="DISPLAY_AS_ENUM" value="1"/>
         <Option Id="DISPLAY_HINT" value=""/>
@@ -1230,7 +1230,7 @@
         <net name="WB_instruction[0]"/>
       </nets>
     </probe>
-    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+    <probe type="ila_data" busType="net" source="netlist" spec="ILA_DATA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="DISPLAY_AS_ENUM" value="1"/>
         <Option Id="DISPLAY_HINT" value=""/>
@@ -1282,14 +1282,378 @@
     <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
       <probeOptions Id="DebugProbeParams">
         <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="COMPARE_VALUE.0" value="eq1&apos;bX"/>
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="ila_inst"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value=""/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="TRIGGER_COMPARE_VALUE" value="eq1&apos;bX"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="clk_IBUF_BUFG"/>
+      </nets>
+    </probe>
+    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="ila_inst"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value=""/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="regs[0][31]"/>
+        <net name="regs[0][30]"/>
+        <net name="regs[0][29]"/>
+        <net name="regs[0][28]"/>
+        <net name="regs[0][27]"/>
+        <net name="regs[0][26]"/>
+        <net name="regs[0][25]"/>
+        <net name="regs[0][24]"/>
+        <net name="regs[0][23]"/>
+        <net name="regs[0][22]"/>
+        <net name="regs[0][21]"/>
+        <net name="regs[0][20]"/>
+        <net name="regs[0][19]"/>
+        <net name="regs[0][18]"/>
+        <net name="regs[0][17]"/>
+        <net name="regs[0][16]"/>
+        <net name="regs[0][15]"/>
+        <net name="regs[0][14]"/>
+        <net name="regs[0][13]"/>
+        <net name="regs[0][12]"/>
+        <net name="regs[0][11]"/>
+        <net name="regs[0][10]"/>
+        <net name="regs[0][9]"/>
+        <net name="regs[0][8]"/>
+        <net name="regs[0][7]"/>
+        <net name="regs[0][6]"/>
+        <net name="regs[0][5]"/>
+        <net name="regs[0][4]"/>
+        <net name="regs[0][3]"/>
+        <net name="regs[0][2]"/>
+        <net name="regs[0][1]"/>
+        <net name="regs[0][0]"/>
+      </nets>
+    </probe>
+    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="ila_inst"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value=""/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="regs[1][31]"/>
+        <net name="regs[1][30]"/>
+        <net name="regs[1][29]"/>
+        <net name="regs[1][28]"/>
+        <net name="regs[1][27]"/>
+        <net name="regs[1][26]"/>
+        <net name="regs[1][25]"/>
+        <net name="regs[1][24]"/>
+        <net name="regs[1][23]"/>
+        <net name="regs[1][22]"/>
+        <net name="regs[1][21]"/>
+        <net name="regs[1][20]"/>
+        <net name="regs[1][19]"/>
+        <net name="regs[1][18]"/>
+        <net name="regs[1][17]"/>
+        <net name="regs[1][16]"/>
+        <net name="regs[1][15]"/>
+        <net name="regs[1][14]"/>
+        <net name="regs[1][13]"/>
+        <net name="regs[1][12]"/>
+        <net name="regs[1][11]"/>
+        <net name="regs[1][10]"/>
+        <net name="regs[1][9]"/>
+        <net name="regs[1][8]"/>
+        <net name="regs[1][7]"/>
+        <net name="regs[1][6]"/>
+        <net name="regs[1][5]"/>
+        <net name="regs[1][4]"/>
+        <net name="regs[1][3]"/>
+        <net name="regs[1][2]"/>
+        <net name="regs[1][1]"/>
+        <net name="regs[1][0]"/>
+      </nets>
+    </probe>
+    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="ila_inst"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value=""/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="regs[2][31]"/>
+        <net name="regs[2][30]"/>
+        <net name="regs[2][29]"/>
+        <net name="regs[2][28]"/>
+        <net name="regs[2][27]"/>
+        <net name="regs[2][26]"/>
+        <net name="regs[2][25]"/>
+        <net name="regs[2][24]"/>
+        <net name="regs[2][23]"/>
+        <net name="regs[2][22]"/>
+        <net name="regs[2][21]"/>
+        <net name="regs[2][20]"/>
+        <net name="regs[2][19]"/>
+        <net name="regs[2][18]"/>
+        <net name="regs[2][17]"/>
+        <net name="regs[2][16]"/>
+        <net name="regs[2][15]"/>
+        <net name="regs[2][14]"/>
+        <net name="regs[2][13]"/>
+        <net name="regs[2][12]"/>
+        <net name="regs[2][11]"/>
+        <net name="regs[2][10]"/>
+        <net name="regs[2][9]"/>
+        <net name="regs[2][8]"/>
+        <net name="regs[2][7]"/>
+        <net name="regs[2][6]"/>
+        <net name="regs[2][5]"/>
+        <net name="regs[2][4]"/>
+        <net name="regs[2][3]"/>
+        <net name="regs[2][2]"/>
+        <net name="regs[2][1]"/>
+        <net name="regs[2][0]"/>
+      </nets>
+    </probe>
+    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="ila_inst"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value=""/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="regs[3][31]"/>
+        <net name="regs[3][30]"/>
+        <net name="regs[3][29]"/>
+        <net name="regs[3][28]"/>
+        <net name="regs[3][27]"/>
+        <net name="regs[3][26]"/>
+        <net name="regs[3][25]"/>
+        <net name="regs[3][24]"/>
+        <net name="regs[3][23]"/>
+        <net name="regs[3][22]"/>
+        <net name="regs[3][21]"/>
+        <net name="regs[3][20]"/>
+        <net name="regs[3][19]"/>
+        <net name="regs[3][18]"/>
+        <net name="regs[3][17]"/>
+        <net name="regs[3][16]"/>
+        <net name="regs[3][15]"/>
+        <net name="regs[3][14]"/>
+        <net name="regs[3][13]"/>
+        <net name="regs[3][12]"/>
+        <net name="regs[3][11]"/>
+        <net name="regs[3][10]"/>
+        <net name="regs[3][9]"/>
+        <net name="regs[3][8]"/>
+        <net name="regs[3][7]"/>
+        <net name="regs[3][6]"/>
+        <net name="regs[3][5]"/>
+        <net name="regs[3][4]"/>
+        <net name="regs[3][3]"/>
+        <net name="regs[3][2]"/>
+        <net name="regs[3][1]"/>
+        <net name="regs[3][0]"/>
+      </nets>
+    </probe>
+    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="ila_inst"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value=""/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="regs[4][31]"/>
+        <net name="regs[4][30]"/>
+        <net name="regs[4][29]"/>
+        <net name="regs[4][28]"/>
+        <net name="regs[4][27]"/>
+        <net name="regs[4][26]"/>
+        <net name="regs[4][25]"/>
+        <net name="regs[4][24]"/>
+        <net name="regs[4][23]"/>
+        <net name="regs[4][22]"/>
+        <net name="regs[4][21]"/>
+        <net name="regs[4][20]"/>
+        <net name="regs[4][19]"/>
+        <net name="regs[4][18]"/>
+        <net name="regs[4][17]"/>
+        <net name="regs[4][16]"/>
+        <net name="regs[4][15]"/>
+        <net name="regs[4][14]"/>
+        <net name="regs[4][13]"/>
+        <net name="regs[4][12]"/>
+        <net name="regs[4][11]"/>
+        <net name="regs[4][10]"/>
+        <net name="regs[4][9]"/>
+        <net name="regs[4][8]"/>
+        <net name="regs[4][7]"/>
+        <net name="regs[4][6]"/>
+        <net name="regs[4][5]"/>
+        <net name="regs[4][4]"/>
+        <net name="regs[4][3]"/>
+        <net name="regs[4][2]"/>
+        <net name="regs[4][1]"/>
+        <net name="regs[4][0]"/>
+      </nets>
+    </probe>
+    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="ila_inst"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value=""/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="regs[5][31]"/>
+        <net name="regs[5][30]"/>
+        <net name="regs[5][29]"/>
+        <net name="regs[5][28]"/>
+        <net name="regs[5][27]"/>
+        <net name="regs[5][26]"/>
+        <net name="regs[5][25]"/>
+        <net name="regs[5][24]"/>
+        <net name="regs[5][23]"/>
+        <net name="regs[5][22]"/>
+        <net name="regs[5][21]"/>
+        <net name="regs[5][20]"/>
+        <net name="regs[5][19]"/>
+        <net name="regs[5][18]"/>
+        <net name="regs[5][17]"/>
+        <net name="regs[5][16]"/>
+        <net name="regs[5][15]"/>
+        <net name="regs[5][14]"/>
+        <net name="regs[5][13]"/>
+        <net name="regs[5][12]"/>
+        <net name="regs[5][11]"/>
+        <net name="regs[5][10]"/>
+        <net name="regs[5][9]"/>
+        <net name="regs[5][8]"/>
+        <net name="regs[5][7]"/>
+        <net name="regs[5][6]"/>
+        <net name="regs[5][5]"/>
+        <net name="regs[5][4]"/>
+        <net name="regs[5][3]"/>
+        <net name="regs[5][2]"/>
+        <net name="regs[5][1]"/>
+        <net name="regs[5][0]"/>
+      </nets>
+    </probe>
+    <probe type="ila_data" busType="bus" source="netlist" spec="ILA_DATA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="DISPLAY_AS_ENUM" value="1"/>
+        <Option Id="DISPLAY_HINT" value=""/>
+        <Option Id="DISPLAY_RADIX" value="HEX"/>
+        <Option Id="DISPLAY_VISIBILITY" value=""/>
+        <Option Id="HW_ILA" value="ila_inst"/>
+        <Option Id="LINK_TO_WAVEFORM" value="1"/>
+        <Option Id="MAP" value=""/>
+        <Option Id="NAME.CUSTOM" value=""/>
+        <Option Id="NAME.SELECT" value="Long"/>
+        <Option Id="SOURCE" value="netlist"/>
+        <Option Id="WAVEFORM_STYLE" value="Digital"/>
+      </probeOptions>
+      <nets>
+        <net name="regs[6][31]"/>
+        <net name="regs[6][30]"/>
+        <net name="regs[6][29]"/>
+        <net name="regs[6][28]"/>
+        <net name="regs[6][27]"/>
+        <net name="regs[6][26]"/>
+        <net name="regs[6][25]"/>
+        <net name="regs[6][24]"/>
+        <net name="regs[6][23]"/>
+        <net name="regs[6][22]"/>
+        <net name="regs[6][21]"/>
+        <net name="regs[6][20]"/>
+        <net name="regs[6][19]"/>
+        <net name="regs[6][18]"/>
+        <net name="regs[6][17]"/>
+        <net name="regs[6][16]"/>
+        <net name="regs[6][15]"/>
+        <net name="regs[6][14]"/>
+        <net name="regs[6][13]"/>
+        <net name="regs[6][12]"/>
+        <net name="regs[6][11]"/>
+        <net name="regs[6][10]"/>
+        <net name="regs[6][9]"/>
+        <net name="regs[6][8]"/>
+        <net name="regs[6][7]"/>
+        <net name="regs[6][6]"/>
+        <net name="regs[6][5]"/>
+        <net name="regs[6][4]"/>
+        <net name="regs[6][3]"/>
+        <net name="regs[6][2]"/>
+        <net name="regs[6][1]"/>
+        <net name="regs[6][0]"/>
+      </nets>
+    </probe>
+    <probe type="ila" busType="net" source="netlist" spec="ILA_V2_RT">
+      <probeOptions Id="DebugProbeParams">
+        <Option Id="CAPTURE_COMPARE_VALUE" value="eq1&apos;bX"/>
         <Option Id="COMPARE_VALUE.0" value="eq1&apos;bF"/>
         <Option Id="DISPLAY_AS_ENUM" value="1"/>
         <Option Id="DISPLAY_HINT" value=""/>
         <Option Id="DISPLAY_RADIX" value="HEX"/>
         <Option Id="DISPLAY_VISIBILITY" value=""/>
-        <Option Id="HW_ILA" value="hw_ila_1"/>
+        <Option Id="HW_ILA" value="ila_inst"/>
         <Option Id="LINK_TO_WAVEFORM" value="1"/>
-        <Option Id="MAP" value="probe0[0]"/>
+        <Option Id="MAP" value=""/>
         <Option Id="NAME.CUSTOM" value=""/>
         <Option Id="NAME.SELECT" value="Long"/>
         <Option Id="SOURCE" value="netlist"/>
