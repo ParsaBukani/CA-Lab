@@ -28,7 +28,7 @@ After `do run.do`, run the short test separately to examine simultaneous MEM/WB 
 
 ```tcl
 quit -sim
-vsim -voptargs=+acc -onfinish stop ca6_work.Forwarding_tb
+vsim -suppress 12110 -novopt -onfinish stop ca6_work.Forwarding_tb
 add wave -r sim:/Forwarding_tb/dut/*
 run -all
 ```
