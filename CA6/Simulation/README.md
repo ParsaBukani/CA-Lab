@@ -7,6 +7,8 @@ cd {C:/path/to/CA-Lab/CA6/Simulation}
 do run.do
 ```
 
+The script rebuilds the local `work` library using `ca6.ini` and groups the waves by pipeline stage as in CA5. The Forwarding Unit group shows both operand selectors and bypass values.
+
 The script compiles the CA6 CPU and testbenches, opens the Wave window, and runs `ARM_tb` to completion. The clock period is 10 ns. The bench runs the CA5 sort ROM with `Forwarding_EN=0`, resets the processor, and runs it again with `Forwarding_EN=1`. Both runs fit in one waveform. The FPGA wrapper, VIO, and ILA are outside the behavioral simulation.
 
 | Forwarding_EN | Clocks to the terminal branch in WB | Clocks with freeze asserted |
@@ -28,7 +30,7 @@ After `do run.do`, run the short test separately to examine simultaneous MEM/WB 
 
 ```tcl
 quit -sim
-vsim -suppress 12110 -novopt -onfinish stop ca6_work.Forwarding_tb
+vsim -modelsimini ca6.ini -suppress 12110 -novopt -onfinish stop work.Forwarding_tb
 add wave -r sim:/Forwarding_tb/dut/*
 run -all
 ```
