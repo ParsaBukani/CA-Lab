@@ -1,0 +1,12 @@
+arm_sim
+alu_sim
+ARM_tb.vcd
+*.log
+*.jou
+*.wlf
+transcript
+work/
+vivado_sim/
+.Xil/
+ca6_work/
+modelsim.ini
