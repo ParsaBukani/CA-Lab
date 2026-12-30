@@ -1,7 +1,7 @@
 # Five-Stage Pipelined ARM Processor
 
-This repository contains the projects we developed for the 
-**Computer Architecture Laboratory** course   
+This repository contains the projects we developed for the    
+**Computer Architecture Laboratory** course      
 at the **School of Electrical and Computer Engineering,    
 University of Tehran –    
 Fall 2026**.
